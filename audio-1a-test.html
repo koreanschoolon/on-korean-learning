@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8f4">
+<title>1A 課別の音声｜韓国語教室 ON</title>
+<style>
+:root{--bg:#f6f8f4;--ink:#21392f;--green:#28654c;--line:#d9e5dc;--muted:#52665c;--gold:#fff4de}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}main{max-width:810px;margin:0 auto;padding:20px 16px 46px}h1{font-size:clamp(27px,5vw,36px);margin:10px 0}h2{font-size:20px;margin:0 0 10px}.sub{color:var(--muted);margin:5px 0 20px}.panel{background:#fff;border:1px solid var(--line);padding:22px;border-radius:18px;margin:14px 0}.badge{font-size:14px;color:var(--green);font-weight:700}.units{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.unit{min-height:58px;border-radius:12px;border:1px solid #b5d2bd;background:white;color:var(--ink);font-weight:700;font-size:17px;cursor:pointer}.unit[aria-pressed="true"]{background:var(--green);color:white}.unit:disabled{opacity:.55;cursor:not-allowed}button{font:inherit;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #5b85ba;outline-offset:2px}.player{width:100%;aspect-ratio:16/9;min-height:190px;background:#1e2725;border-radius:13px;overflow:hidden}.player iframe{width:100%;height:100%}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.action{min-height:48px;padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:11px;color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none}.action.primary{background:var(--green);border-color:var(--green);color:#fff}.action:disabled{opacity:.45;cursor:not-allowed}.note{font-size:14px;color:var(--muted)}.status{font-weight:600;margin:10px 0;color:var(--green)}.warnings{background:var(--gold);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:14px;color:#695322}.tracks{padding-left:1.3em;margin:8px 0 0;font-size:15px}.tracks li{margin:3px 0}select{min-height:44px;width:100%;font-size:17px;border-radius:9px;background:white;border:1px solid var(--line);padding:8px}a{color:var(--green)}@media(max-width:500px){.units{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}.action{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./audio.html">← 教科書の音声一覧に戻る</a></p>
+<div class="badge">韓国語教室 ON · 試験版</div>
+<h1>🎧 1A 課別の音声</h1>
+<p class="sub">ソウル大学韓国語プラス 1A（テキスト）。第1〜8課から選んで、その課の音声だけを続けて聞けます。登録やログインは不要です。</p>
+<section class="panel">
+<h2>① 聞きたい課を選ぶ</h2>
+<p class="note">公式YouTube再生リストの内容を確認しています。準備ができると選択できます。</p>
+<div class="units" id="unit-buttons"></div>
+<p class="status" role="status" aria-live="polite" id="status">YouTubeの再生リストを確認中…</p>
+</section>
+<section class="panel">
+<h2 id="lesson-title">第1課（8トラック）</h2>
+<p class="note" id="lesson-note">「この課だけ再生」を押すと、選んだ課のトラックだけが流れます。表示順は「聞く→話す→発音→読む」です。</p>
+<div class="player"><div id="yt-player"></div></div>
+<div class="actions">
+<button id="play-unit" class="action primary" type="button" disabled>▶ この課だけ再生</button>
+<button id="play-full" class="action" type="button" disabled>▶ 1A全課を再生</button>
+<a class="action" href="https://www.youtube.com/playlist?list=PLG0edaIccqJgiY_cumPZw3OKWRPGPx4Xn" target="_blank" rel="noopener noreferrer">↗ YouTubeで開く</a>
+</div>
+<div class="actions">
+<button id="toggle-repeat" type="button" class="action" disabled aria-pressed="false">🔁 この課をくり返す：OFF</button>
+</div>
+<h2 style="margin-top:24px;font-size:18px">この課のトラック</h2>
+<ol class="tracks" id="track-list"></ol>
+<div class="warnings">【試験版について】YouTubeのプレーヤーが返す動画の順序と、お送りいただいた94本の一覧を対応させています。動画数が変わった場合は課別再生を停止します。ただし、動画数が同じままで並べ替えられた場合は自動検出できません。正式公開前に先生による照合が必要です。<br>スマートフォンでは自動再生が制限される場合があります。画面を閉じた状態での再生は保証されません。</div>
+</section>
+<p class="note">音声は公式YouTubeプレーヤーで再生し、ファイルは当サイトに保存しません。別冊（北イン北）の発音音声は次の版で整理します。</p>
+</main>
+<script>
+'use strict';
+const PLAYLIST_ID='PLG0edaIccqJgiY_cumPZw3OKWRPGPx4Xn';
+// 2026-11-30 に利用者が転記した順序（計94本）。配列の番号は0始まり。
+// 単元内の順序は「聞く→話す→発音→読む」で統一。
+const LESSONS={
+  1:[[0,'聞く 1'],[1,'聞く 2'],[2,'話す 1'],[3,'話す 2'],[4,'話す 3'],[5,'発音'],[6,'読む 1'],[7,'読む 2']],
+  2:[[20,'聞く 1'],[19,'聞く 2'],[18,'話す 1'],[17,'話す 2'],[16,'話す 3'],[15,'発音'],[14,'読む 2']],
+  3:[[13,'聞く 1'],[12,'聞く 2'],[11,'話す 1'],[10,'話す 2'],[9,'話す 3'],[8,'発音'],[53,'読む 1'],[54,'読む 2']],
+  4:[[55,'聞く 1'],[56,'聞く 2'],[57,'話す 1'],[58,'話す 2'],[59,'話す 3'],[60,'発音'],[61,'読む 1'],[62,'読む 2']],
+  5:[[63,'聞く 1'],[64,'聞く 2'],[65,'話す 1'],[66,'話す 2'],[67,'話す 3'],[68,'発音'],[69,'読む 2']],
+  6:[[70,'聞く 1'],[71,'聞く 2'],[72,'話す 1'],[73,'話す 2'],[74,'話す 3'],[75,'発音'],[76,'読む 1'],[77,'読む 2']],
+  7:[[78,'聞く 1'],[79,'聞く 2'],[80,'話す 1'],[81,'話す 2'],[82,'話す 3'],[83,'発音'],[84,'読む 1'],[85,'読む 2']],
+  8:[[86,'聞く 1'],[87,'聞く 2'],[88,'話す 1'],[89,'話す 2'],[90,'話す 3（修正版）'],[91,'発音'],[92,'読む 1'],[93,'読む 2']]
+};
+const EXPECTED_TOTAL=94;
+const $=id=>document.getElementById(id);
+let player=null, originalIds=null, lesson=1, repeat=false, mode='source', started=false;
+let retryTimer=null, retryCount=0;
+function status(msg){$('status').textContent=msg;}
+function currentTracks(){return LESSONS[lesson];}
+function update(){
+ document.querySelectorAll('.unit').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.lesson)===lesson)));
+ const tracks=currentTracks();$('lesson-title').textContent='第'+lesson+'課（'+tracks.length+'トラック）';
+ $('track-list').replaceChildren(...tracks.map(([i,label])=>{const li=document.createElement('li');li.textContent=label;return li;}));
+ $('toggle-repeat').textContent='🔁 この課をくり返す：'+(repeat?'ON':'OFF');$('toggle-repeat').setAttribute('aria-pressed',String(repeat));
+}
+function setReady(ready){document.querySelectorAll('.unit').forEach(b=>b.disabled=!ready);$('play-unit').disabled=!ready;$('play-full').disabled=!ready;$('toggle-repeat').disabled=!ready;}
+function createButtons(){for(let i=1;i<=8;i++){const b=document.createElement('button');b.type='button';b.className='unit';b.dataset.lesson=i;b.textContent='第'+i+'課';b.disabled=true;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{lesson=i;repeat=false;update();if(originalIds){const ids=currentTracks().map(([idx])=>originalIds[idx]);mode='unit';player.setLoop(false);player.cuePlaylist(ids,0,0);status('第'+lesson+'課を選びました。「この課だけ再生」を押してください。');}});$('unit-buttons').append(b);}update();}
+function captureOriginal(){
+ if(!player || originalIds)return;
+ let ids=[];try{ids=player.getPlaylist()||[];}catch(e){}
+ if(ids.length===EXPECTED_TOTAL && ids.every(v=>typeof v==='string' && /^[\w-]{11}$/.test(v))){
+   originalIds=ids.slice();clearInterval(retryTimer);setReady(true);status('準備完了：公式再生リスト94本を確認しました。課を選べます。');return;
+ }
+ retryCount++;
+ if(retryCount>=14){clearInterval(retryTimer);setReady(false);status('確認できませんでした（現在取得：'+ids.length+'本／想定94本）。誤った音声を再生しないため課別再生を停止しました。「YouTubeで開く」をご利用ください。');}
+}
+function playUnit(){if(!originalIds)return;const ids=currentTracks().map(([idx])=>originalIds[idx]);mode='unit';player.loadPlaylist(ids,0,0);player.setLoop(repeat);started=true;status('第'+lesson+'課の音声を再生しています。音が出ない場合はプレーヤーの再生ボタンを押してください。');}
+function playFull(){if(!originalIds)return;mode='all';repeat=false;update();player.loadPlaylist(originalIds,0,0);player.setLoop(false);started=true;status('1A全課の公式再生リストを再生しています（北イン北の音声も含みます）。');}
+function toggleRepeat(){if(!originalIds)return;repeat=!repeat;update();if(mode==='unit' && player)player.setLoop(repeat);status(repeat?'この課の最後まで聞いたら最初からくり返します。':'くり返しを解除しました。');}
+function onStateChange(ev){if(!window.YT)return;if(ev.data===YT.PlayerState.CUED&&!originalIds)captureOriginal();if(ev.data===YT.PlayerState.ENDED&&started){let arr=[],idx=-1;try{arr=player.getPlaylist()||[];idx=player.getPlaylistIndex();}catch(e){}if(arr.length>0 && idx===arr.length-1 && !repeat)status(mode==='unit'?'第'+lesson+'課の再生が終わりました。':'再生リストが終わりました。');}}
+window.onYouTubeIframeAPIReady=function(){player=new YT.Player('yt-player',{
+ host:'https://www.youtube-nocookie.com',height:'100%',width:'100%',
+ playerVars:{playsinline:1,controls:1,rel:0,origin:location.protocol==='https:'?location.origin:undefined},
+ events:{onReady:()=>{try{player.cuePlaylist({listType:'playlist',list:PLAYLIST_ID,index:0});retryTimer=setInterval(captureOriginal,1000);}catch(e){status('プレーヤーの準備に失敗しました。YouTubeで開いてください。');}},onStateChange,onError:(e)=>status('YouTubeプレーヤーのエラー：'+e.data+'。YouTubeで開いてください。'),onAutoplayBlocked:()=>status('自動再生が制限されています。動画の再生ボタンを押してください。')}
+ });};
+createButtons();
+$('play-unit').addEventListener('click',playUnit);
+$('play-full').addEventListener('click',playFull);
+$('toggle-repeat').addEventListener('click',toggleRepeat);
+const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=()=>status('YouTubeに接続できません。YouTubeで開いてください。');document.head.append(script);
+</script>
+</body></html>
