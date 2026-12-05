@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8f5">
+<title>ON 学習館｜語彙学習 試験版 v2</title>
+<style>
+:root{--green:#246d55;--dark:#263b34;--muted:#586d64;--line:#dce7df;--bg:#f5f8f5;--soft:#e9f3ec;--white:#fff;--wrong:#a13132;--amber:#9a5d14;--focus:#78ad96}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--dark);background:var(--bg);line-height:1.65;font-size:16px}
+button,input,select{font:inherit} button{cursor:pointer;min-height:48px;border:1px solid #aac4b3;color:var(--green);background:white;border-radius:12px;padding:12px 16px;font-weight:740;line-height:1.45} button:disabled{opacity:.47;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button.primary{background:var(--green);border-color:var(--green);color:#fff} button.subtle{background:var(--soft);border-color:#a8c9b6} button.full{width:100%} button.small{padding:8px 13px;font-size:14px;min-height:43px}
+button[aria-pressed="true"]{background:var(--soft);border:2px solid var(--green);padding:11px 15px}
+a{color:var(--green)} header{background:#fff;border-bottom:1px solid var(--line)}
+.top{max-width:830px;margin:auto;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;line-height:1.4}
+.mark{border-radius:14px;width:44px;height:44px;display:grid;place-items:center;background:var(--green);color:#fff;font-size:23px}
+small,.muted{color:var(--muted);font-weight:500}
+.trial{font-size:13px;border:1px solid #d4bf98;background:#fff6e6;color:#76501e;border-radius:999px;padding:5px 12px;white-space:nowrap}
+main{max-width:830px;margin:auto;padding:25px 20px 50px}
+h1{font-size:clamp(26px,5vw,33px);line-height:1.4;margin:0 0 8px}
+h2{font-size:22px;line-height:1.45;margin:0 0 13px} h3{font-size:19px;margin:0 0 8px} p{margin:7px 0 14px}
+.lead{color:var(--muted);margin-bottom:21px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;margin-bottom:17px;box-shadow:0 5px 22px rgba(31,75,54,.035)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.row>*{min-width:0}
+label{font-weight:700;display:block;margin-bottom:7px} select,input{width:100%;color:var(--dark);border:1px solid #a9c1b1;border-radius:11px;background:#fff;min-height:53px;padding:10px 12px;font-size:17px}
+.notice{background:var(--soft);padding:12px 15px;border-radius:12px;color:#245b44;font-size:14px}.notice.warn{background:#fff4de;color:#795018}.notice.error{background:#fff0ed;color:var(--wrong)}
+.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{padding:12px 7px;background:var(--bg);border:1px solid var(--line);border-radius:13px;text-align:center}
+.stat strong{font-size:clamp(24px,5vw,31px);display:block;line-height:1.25;color:var(--green);font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--muted)}
+.progress-track{height:12px;border-radius:999px;overflow:hidden;background:#e6ece8;margin-top:13px}.progress-fill{height:100%;background:var(--green);border-radius:999px;transition:width .2s}.progress-text{font-size:14px;color:var(--muted);margin:8px 0 0}
+.scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.scope-grid button{font-size:15px;padding:11px 8px}.scope-grid button[aria-pressed=true]{padding:10px 7px}
+.scope-grid small{display:block;font-size:12px;margin-top:3px}.mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.mode-grid button{min-height:77px;font-size:17px;padding:13px 8px}.mode-grid small{display:block;color:inherit;font-weight:400;font-size:12px;margin-top:5px}
+.sep{height:1px;background:var(--line);margin:20px 0}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions>*{flex:1;min-width:120px}
+.test-box summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--green)}.test-box p{font-size:14px;color:var(--muted)}
+.study-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.study-head h2{margin:0}.study-head .tag{color:var(--green);background:var(--soft);border-radius:20px;padding:5px 11px;font-weight:700;font-size:14px}
+.study-meta{font-size:14px;color:var(--muted);margin:0 0 10px}.question{background:white;border:1px solid var(--line);border-radius:20px;padding:26px 20px;text-align:center;box-shadow:0 12px 27px rgba(26,74,52,.045)}
+.qtype{color:var(--muted);font-size:15px;margin:0 0 12px}.word{font-size:clamp(29px,6.9vw,43px);font-weight:800;overflow-wrap:anywhere;line-height:1.38;margin:8px 0 15px}.word-answer{font-size:clamp(23px,5.8vw,31px);font-weight:750;color:var(--green);overflow-wrap:anywhere;line-height:1.5;margin:3px 0 9px}
+.controls{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:10px;margin-top:16px}
+.options{display:grid;gap:10px;margin-top:22px;text-align:left}.option{text-align:left;min-height:62px;font-size:19px;padding:12px 15px;overflow-wrap:anywhere;color:var(--dark);border:1px solid #b7cabe}
+.option.correct{border:2px solid var(--green);background:#e6f3e9;color:#19573c;opacity:1}.option.incorrect{border:2px solid var(--wrong);background:#fff0ef;color:var(--wrong);opacity:1}
+.feedback{border-radius:13px;background:var(--soft);padding:14px;margin-top:18px;text-align:left;color:#245b44}.feedback.bad{background:#fff0ed;color:var(--wrong)}.feedback.hint{background:#fff4de;color:#805019}
+.feedback strong{display:block;font-size:19px;margin-bottom:4px}.feedback p{margin:5px 0 0}
+.input-wrap{text-align:left;margin-top:25px}.input-wrap input{font-family:inherit;font-size:23px;min-height:63px}.hint-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.hint-grid button{font-size:14px;padding:9px 4px}
+.hint-line{margin:7px 0 13px;text-align:left;min-height:0;color:#805019;font-size:16px}
+.next-area{margin-top:16px}.tts-line{font-size:13px;color:var(--muted);margin-top:8px}
+.result-score{font-size:45px;font-weight:800;color:var(--green);text-align:center;line-height:1.2;letter-spacing:-.03em}.result-label{text-align:center;color:var(--muted)}
+.word-list{display:grid;gap:9px}.word-row{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.word-row b{display:block;font-size:20px;overflow-wrap:anywhere}.word-row span{display:block;font-size:16px;color:var(--muted);overflow-wrap:anywhere}.word-row .small{min-width:54px}.chip{display:inline-block!important;width:max-content;font-size:12px!important;margin-top:5px;border-radius:30px;padding:3px 8px;background:#eef1ef;color:#486155!important}.chip.warn{background:#fff4de;color:#8a5815!important}.chip.good{background:var(--soft);color:var(--green)!important}
+footer{border-top:1px solid var(--line);padding:18px;text-align:center;font-size:12px;color:var(--muted)}
+@media(max-width:560px){.top{padding:13px 14px}.brand{font-size:14px}.mark{width:40px;height:40px}main{padding:20px 14px 40px}.panel{padding:17px 14px;border-radius:17px}.row{grid-template-columns:1fr;gap:10px}.scope-grid{grid-template-columns:1fr;gap:8px}.scope-grid button{text-align:left;padding:11px 14px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.scope-grid button[aria-pressed=true]{padding:10px 13px}.scope-grid small{margin:0}.mode-grid{grid-template-columns:1fr;gap:9px}.mode-grid button{min-height:57px;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:12px 15px}.mode-grid small{margin:0}.question{padding:24px 13px}.controls{gap:7px}.controls button{font-size:15px;padding:11px 5px}.hint-grid{gap:5px}.hint-grid button{font-size:13px}.actions>*{min-width:100px}.option{font-size:18px}.statgrid{gap:6px}.stat span{font-size:11px}.word-row b{font-size:19px}}
+
+/* v2 (2026-12-05): 学習画面の省スペース化、語の横に発音、正解時は説明を省略。
+   v1の保存キー・採点・出題ロジックはそのまま。 */
+#study .study-head{flex-wrap:nowrap;gap:8px;margin-bottom:5px}
+#study .study-head h2{flex:1;min-width:0;font-size:20px;text-align:center}
+#study .study-head .tag{flex-shrink:0}
+#study .study-meta{margin:0 0 6px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#sessionBar{height:8px;margin-top:6px}
+#study .question{margin-top:10px;padding:17px 18px}
+#study .qtype{margin:0 0 5px;line-height:1.45}
+.word-with-audio{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.word-with-audio .word,.word-with-audio .word-answer{margin:2px 0;min-width:0}
+.audio-icon{flex:none;display:inline-grid;place-items:center;min-width:44px;min-height:44px;width:44px;height:44px;border-radius:11px;background:var(--soft);padding:0;font-size:20px;line-height:1}
+#study .options{gap:6px;margin-top:12px}
+.option-row{display:flex;align-items:stretch;gap:6px;min-width:0}
+.option-row .option{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0;min-height:49px;padding:8px 12px}
+.option-text{min-width:0;overflow-wrap:anywhere}
+.option-mark{flex:none;font-weight:800}
+.option-row .audio-icon{align-self:center}
+.option:disabled:not(.correct):not(.incorrect){opacity:.68}
+#study .feedback{margin-top:9px;padding:9px 11px;line-height:1.45;font-size:15px;overflow-wrap:anywhere}
+#study .feedback strong{font-size:17px;margin-bottom:2px}
+#study .feedback p{margin:3px 0 0}
+#study .input-wrap{margin-top:12px}
+#study .hint-grid{margin:8px 0}
+#study .hint-line{margin:5px 0 8px}
+#study .input-wrap input{min-height:54px}
+#study .tts-line:empty,#study .hint-line:empty{display:none}
+#study .tts-line{line-height:1.4;margin:5px 0 0}
+#study .next-area{display:flex;align-items:center;gap:8px;margin-top:10px}
+#answerStatus{flex:none;max-width:44%;font-size:15px;font-weight:750;color:var(--green);line-height:1.4}
+#answerStatus.bad{color:var(--wrong)}
+#answerStatus.hint{color:#805019}
+#nextQuestion{flex:1;width:auto;min-width:0;min-height:48px;padding:8px 12px}
+#writtenResult{margin:10px 0 2px}
+#writtenResult .qtype{margin-bottom:3px}
+@media(max-width:560px){
+  body.studying .top{padding:calc(6px + env(safe-area-inset-top,0px)) 12px}
+  body.studying .brand{gap:7px;font-size:14px;line-height:1.35}
+  body.studying .brand small{display:none}
+  body.studying .brand br{display:none}
+  body.studying .mark{width:30px;height:30px;border-radius:9px;font-size:18px}
+  body.studying .trial{padding:2px 8px;font-size:12px}
+  body.studying main{padding:8px 12px 16px}
+  body.studying.has-next main{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  body.studying footer{display:none}
+  #study .study-head{gap:6px}
+  #study .study-head h2{font-size:18px}
+  #study .study-head .small{padding:6px 8px;font-size:13px;min-height:44px;white-space:nowrap}
+  #study .study-head .tag{padding:4px 7px;font-size:12px}
+  #study .study-meta{font-size:12px}
+  #study .question{margin-top:9px;padding:11px 11px;border-radius:15px}
+  #study .word{font-size:clamp(29px,6.9vw,43px)}
+  #study .options{margin-top:9px;gap:5px}
+  #study .option{font-size:18px;min-height:48px;padding:8px 11px;border-radius:11px}
+  #study .next-area{position:fixed;z-index:5;bottom:0;left:0;right:0;max-width:560px;margin:0 auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -3px 12px rgba(31,75,54,.075)}
+  #study .feedback{padding:8px 10px}
+  #study .feedback p{font-size:15px}
+  #study .controls{margin-top:10px}
+  #study #cardDirection{margin-top:8px!important}
+  #study #cardAnswerBox .qtype{margin-top:9px!important}
+}
+@media(max-width:350px){
+  #study .study-head .tag{font-size:11px;padding:3px 5px}
+  #study .study-head h2{font-size:16px}
+  #study .study-head .small{padding:5px 6px;font-size:12px}
+  #answerStatus{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark" aria-hidden="true">온</div><div>韓国語教室 ON<br><small>学習館 ・ 語彙学習</small></div></div><span class="trial">試験版 v2</span></div></header>
+<main>
+<div id="storageWarning" class="notice warn" role="status" hidden>このブラウザーでは記録を保存できません。ページを閉じると今回の学習記録が消えます。</div>
+<section id="home" aria-labelledby="homeTitle">
+<h1 id="homeTitle" tabindex="-1">今日も韓国語を少しずつ。</h1>
+<p class="lead">1日10語を目安に、自分のペースで練習しましょう。</p>
+<section class="panel">
+<h2>教科書・課</h2>
+<div class="row"><div><label for="book">教科書</label><select id="book"></select></div><div><label for="unit">課</label><select id="unit"></select></div></div>
+<p class="notice">ONが試験用に作成した語彙です。実際の教科書データは使用していません。</p>
+<div class="statgrid"><div class="stat"><strong id="doneCount">0</strong><span>学習済み</span></div><div class="stat"><strong id="needCount">0</strong><span>要復習</span></div><div class="stat"><strong id="allCount">25</strong><span>全語彙</span></div></div>
+<div class="progress-track" role="progressbar" aria-label="学習済み語彙" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="overallBar"><div class="progress-fill" id="overallFill"></div></div>
+<p class="progress-text" id="progressSummary"></p>
+</section>
+<section class="panel">
+<h2>練習する単語を選ぶ</h2>
+<div class="scope-grid" role="group" aria-label="学習範囲">
+<button type="button" data-scope="daily" aria-pressed="true">今日の学習<small id="dailyLabel">10語</small></button>
+<button type="button" data-scope="review" aria-pressed="false">苦手な単語<small id="reviewLabel">0語</small></button>
+<button type="button" data-scope="random" aria-pressed="false">ランダム復習<small id="randomLabel">0語</small></button>
+</div>
+<p class="notice" id="scopeMessage"></p>
+<div class="mode-grid"><button class="subtle" data-mode="card">単語カード<small id="cardLabel">意味と発音を確認</small></button><button class="primary" data-mode="mcq">選択問題<small id="mcqLabel">韓国語 ⇄ 日本語</small></button><button class="subtle" data-mode="written">入力問題<small id="writtenLabel">日本語 → 韓国語</small></button></div>
+<div class="sep"></div><button id="viewAll" class="full">全単語を見る ・ 全25語</button>
+<p class="muted" style="font-size:13px;margin:13px 0 0">学習記録はこの端末のブラウザーにのみ保存されます。別の端末には引き継がれません。</p>
+</section>
+<details class="panel test-box"><summary>試験用設定（日付の切替・記録のリセット）</summary><p>明日以降の出題をすぐに試すための機能です。端末の日時は変更しません。正式版には表示しません。</p><label for="testDate">学習日（日本時間）</label><input id="testDate" type="date"><div class="actions" style="margin-top:10px"><button id="applyDate">この日付で試す</button><button id="nextDay">翌日に進む</button><button id="currentDay">今日に戻す</button></div><p id="dateStatus"></p><button id="resetProgress" class="full">試験用の学習記録を消去する</button></details>
+</section>
+<section id="study" hidden aria-labelledby="studyTitle">
+<div class="study-head"><button class="small" id="studyHome">← ホーム</button><h2 id="studyTitle" tabindex="-1"></h2><span id="sessionTag" class="tag"></span></div>
+<p class="study-meta" id="studyMeta"></p>
+<div id="sessionBar" class="progress-track" role="progressbar" aria-label="問題の進捗" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="progress-fill" id="sessionFill"></div></div>
+<div class="question">
+<p id="questionType" class="qtype"></p>
+<div class="word-with-audio"><p id="questionWord" class="word" lang="ko"></p><button id="questionTTS" type="button" class="audio-icon" aria-label="韓国語の発音を聞く" title="発音を聞く" hidden>🔊</button></div>
+<div id="cardUI" hidden><div id="cardAnswerBox" hidden><p class="qtype" style="margin-top:12px">答え</p><div class="word-with-audio"><p class="word-answer" id="cardAnswer"></p><button id="cardAnswerTTS" type="button" class="audio-icon" aria-label="韓国語の発音を聞く" title="発音を聞く" hidden>🔊</button></div></div><div class="controls"><button id="cardPrev">← 前へ</button><button id="cardReveal" class="primary">答えを見る</button><button id="cardNext">次へ →</button></div><button id="cardDirection" class="small" style="margin-top:14px">日本語から練習</button><p class="muted" style="font-size:13px;margin:12px 0 0">カードを見るだけでは学習済みになりません。問題で確認しましょう。</p></div>
+<div id="mcqUI" class="options" hidden></div>
+<div id="writtenUI" hidden><form id="answerForm" class="input-wrap"><label for="answerInput">韓国語で入力してください</label><input lang="ko" id="answerInput" autocomplete="off" spellcheck="false" placeholder="例：약속하다"><div class="hint-grid"><button type="button" id="audioHint">🔊 発音</button><button type="button" id="initialHint">💡 初声</button><button type="button" id="showAnswer">答えを見る</button></div><div class="hint-line" id="hintLine" aria-live="polite"></div><button type="submit" id="checkAnswer" class="primary full">答えを確認する</button></form><div id="writtenResult" hidden><p class="qtype">答え</p><div class="word-with-audio"><p id="writtenCorrectWord" lang="ko" class="word-answer"></p><button id="writtenTTS" type="button" class="audio-icon" aria-label="韓国語の発音を聞く" title="発音を聞く">🔊</button></div></div></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite" hidden><strong id="feedbackTitle"></strong><p id="feedbackBody"></p></div><div id="nextArea" class="next-area" hidden><span id="answerStatus" role="status" aria-live="polite"></span><button id="nextQuestion" class="primary full">次の問題へ →</button></div>
+<p id="ttsStatus" class="tts-line" role="status" aria-live="polite"></p>
+</div>
+</section>
+<section id="results" hidden aria-labelledby="resultTitle"><div class="study-head"><button id="resultHome" class="small">← ホームへ</button><span class="tag">練習終了</span></div><h1 id="resultTitle" tabindex="-1">お疲れさまでした！</h1><div class="panel"><p class="result-label">ヒントなしで正解</p><div id="resultScore" class="result-score"></div><p id="resultDetails" class="notice"></p><div class="statgrid"><div class="stat"><strong id="resultIndependent">0</strong><span>ヒントなし</span></div><div class="stat"><strong id="resultHint">0</strong><span>ヒントあり正解</span></div><div class="stat"><strong id="resultWrong">0</strong><span>不正解・答え表示</span></div></div><p id="resultSaved" class="muted" style="font-size:14px;margin:14px 0 0"></p></div><div id="resultReviewPanel" class="panel" hidden><h2>今回の復習ポイント</h2><div class="word-list" id="resultReviewList"></div><p id="resultTTSStatus" class="tts-line" role="status" aria-live="polite"></p></div><div class="panel"><button id="retrySame" class="primary full">同じ単語でもう一度</button><button id="goResultsHome" class="full" style="margin-top:9px">ホームへ戻る</button></div></section>
+<section id="allWordsView" hidden aria-labelledby="allWordsTitle"><div class="study-head"><button id="allWordsHome" class="small">← ホームへ</button><span class="tag" id="allWordsTag"></span></div><h1 id="allWordsTitle" tabindex="-1">全単語一覧</h1><p class="lead">韓国語・日本語・発音を確認できます。</p><div class="word-list" id="allWordsList"></div><p id="listTTSStatus" class="tts-line" role="status" aria-live="polite"></p></section>
+</main>
+<footer>© 韓国語教室 ON ・ 学習館 ／ 語彙学習 試験版 v2 ・ 通信・ログイン不要</footer>
+<script>
+'use strict';
+// 暫定データ：各項目のIDは配列位置ではなく固定ID。将来は同じ形式で教科書別データを読み込む。
+const BOOKS = [{id:'on-original-trial',name:'ON オリジナル試験用',units:[{id:'everyday',name:'日常生活（25語）',items:[
+['demo-001','산책하다','散歩する'],['demo-002','준비하다','準備する'],['demo-003','연락하다','連絡する'],['demo-004','예약하다','予約する'],['demo-005','기억하다','覚えている'],
+['demo-006','고르다','選ぶ'],['demo-007','정리하다','片付ける'],['demo-008','도착하다','到着する'],['demo-009','출발하다','出発する'],['demo-010','기다리다','待つ'],
+['demo-011','빌리다','借りる'],['demo-012','돌려주다','返す'],['demo-013','챙기다','忘れずに用意する'],['demo-014','미루다','延期する'],['demo-015','서두르다','急ぐ'],
+['demo-016','들르다','立ち寄る'],['demo-017','나누다','分ける'],['demo-018','추천하다','勧める'],['demo-019','확인하다','確認する'],['demo-020','비교하다','比べる'],
+['demo-021','따뜻하다','暖かい'],['demo-022','복잡하다','複雑だ'],['demo-023','편하다','楽だ'],['demo-024','필요하다','必要だ'],['demo-025','익숙하다','慣れている']
+].map(([id,korean,japanese])=>({id,korean,japanese}))}]}];
+const LIMIT=10, STORAGE_KEY='on-vocab-original-trial-v1', TEST_DATE_KEY='on-vocab-trial-v1-date';
+const $=id=>document.getElementById(id);
+const screens=['home','study','results','allWordsView'];
+let storeOK=true, state={version:1,units:{}}, testDate=null, scope='daily', book=BOOKS[0], unit=book.units[0], active=null, activeKey=null, currentScreen='home', utterance=null;
+function localToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return v.year+'-'+v.month+'-'+v.day;}
+function validDate(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;}
+function dateNow(){return testDate||localToday();}
+function nextDate(d){const n=new Date(d+'T00:00:00Z');n.setUTCDate(n.getUTCDate()+1);return n.toISOString().slice(0,10);}
+function readStorage(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const p=JSON.parse(raw);if(p&&p.version===1&&p.units&&typeof p.units==='object'&&!Array.isArray(p.units))state=p;}let d=localStorage.getItem(TEST_DATE_KEY);if(validDate(d))testDate=d;}catch(e){storeOK=false;}save();}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){storeOK=false;}$('storageWarning').hidden=storeOK;}
+function setTestDate(d){testDate=validDate(d)?d:null;try{if(testDate)localStorage.setItem(TEST_DATE_KEY,testDate);else localStorage.removeItem(TEST_DATE_KEY);}catch(e){storeOK=false;}scope='daily';renderHome();}
+function unitState(){const k=book.id+'::'+unit.id;if(!state.units[k])state.units[k]={progress:{},daily:{},sessions:{}};return state.units[k];}
+function wordById(id){return unit.items.find(w=>w.id===id);}
+function wordProgress(id){return unitState().progress[id]||null;}
+function attempted(id){return (wordProgress(id)?.attempts||0)>0;}
+function needsReview(id){return !!wordProgress(id)?.needsReview;}
+function priority(w){const p=wordProgress(w.id);return !p||!p.attempts?-1:p.needsReview?(p.lastOutcome==='wrong'||p.lastOutcome==='answer'?0:1):2;}
+function reviewOrder(a,b){return priority(a)-priority(b)||(wordProgress(a.id)?.lastStudyDate||'').localeCompare(wordProgress(b.id)?.lastStudyDate||'')||a.id.localeCompare(b.id);}
+function shuffled(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function dailySet(date=dateNow()){const u=unitState();if(Array.isArray(u.daily[date])){const ids=u.daily[date].filter(id=>wordById(id));if(ids.length)return ids;}
+const unseen=unit.items.filter(w=>!attempted(w.id));
+const selected=(unseen.length?unseen:unit.items.slice().sort(reviewOrder)).slice(0,LIMIT).map(w=>w.id);
+u.daily[date]=selected;save();return selected;}
+function scopeIds(s,date=dateNow()){if(s==='daily')return dailySet(date);if(s==='review')return unit.items.filter(w=>needsReview(w.id)).sort(reviewOrder).slice(0,LIMIT).map(w=>w.id);return shuffled(unit.items.filter(w=>attempted(w.id))).slice(0,LIMIT).map(w=>w.id);}
+function sessionKey(date,s,m){return date+'|'+s+'|'+m;}
+function resumable(s,m){const q=unitState().sessions[sessionKey(dateNow(),s,m)];return q&&!q.done&&Array.isArray(q.ids)&&q.ids.length&&q.ids.every(wordById)?q:null;}
+function titleScope(s){return s==='daily'?'今日の学習':s==='review'?'苦手な単語':'ランダム復習';}
+function titleMode(m){return m==='card'?'単語カード':m==='mcq'?'選択問題':'入力問題';}
+function progressBar(el,fill,x,n){el.setAttribute('aria-valuemax',String(n));el.setAttribute('aria-valuenow',String(x));fill.style.width=(n?Math.round(x/n*100):0)+'%';}
+function showScreen(id,focus=true){stopAudio();for(const x of screens)$(x).hidden=x!==id;currentScreen=id;document.body.classList.toggle('studying',id==='study');document.body.classList.remove('has-next');if(focus){const h={home:'homeTitle',study:'studyTitle',results:'resultTitle',allWordsView:'allWordsTitle'};$(h[id]).focus({preventScroll:true});window.scrollTo(0,0);}}
+function setOptions(el,items,value){el.replaceChildren();for(const item of items){const o=document.createElement('option');o.value=item.id;o.textContent=item.name;el.append(o);}el.value=value;}
+function renderHome(){showScreen('home',false);const total=unit.items.length, done=unit.items.filter(w=>attempted(w.id)).length, rev=unit.items.filter(w=>needsReview(w.id)).length, ids=dailySet();$('doneCount').textContent=done;$('needCount').textContent=rev;$('allCount').textContent=total;progressBar($('overallBar'),$('overallFill'),done,total);
+$('progressSummary').textContent=done+' / '+total+'語を練習しました（未学習 '+(total-done)+'語）';
+$('dailyLabel').textContent=ids.length+'語・同じ日の出題は固定';$('reviewLabel').textContent=rev+'語';$('randomLabel').textContent=done+'語から選ぶ';
+if(scope==='review'&&rev===0||scope==='random'&&done===0)scope='daily';
+for(const b of document.querySelectorAll('[data-scope]')){const s=b.dataset.scope;b.setAttribute('aria-pressed',String(s===scope));b.disabled=s==='review'&&!rev||s==='random'&&!done;}
+const news=ids.filter(id=>!attempted(id)).length;
+$('scopeMessage').textContent=scope==='daily'?(ids.length+'語を練習します。未学習 '+news+'語。同じ日はこのセットを繰り返せます。'):scope==='review'?'不正解・ヒント使用などで復習が必要な単語を、最大10語練習します。':'学習済みの単語から最大10語を選びます。';
+for(const m of ['card','mcq','written']){$(m+'Label').textContent=resumable(scope,m)?'続きから練習':m==='card'?'意味と発音を確認':m==='mcq'?'韓国語 ⇄ 日本語':'日本語 → 韓国語';}
+$('viewAll').textContent='全単語を見る ・ 全'+total+'語';
+$('testDate').value=dateNow();$('dateStatus').textContent='現在の学習日：'+dateNow()+(testDate?'（試験設定）':'（日本時間）');}
+function makeQuestion(word,index,mode){const dir=mode==='written'?'jp-kr':index%2===0?'kr-jp':'jp-kr';
+let choices=[];
+if(mode==='mcq'){const key=dir==='kr-jp'?'japanese':'korean', promptKey=dir==='kr-jp'?'korean':'japanese', correct=word[key];const valid=new Set(unit.items.filter(w=>w[promptKey]===word[promptKey]).map(w=>w[key]));const pool=[...new Set(unit.items.map(w=>w[key]).filter(v=>!valid.has(v)))];choices=shuffled([correct,...shuffled(pool).slice(0,3)]);}
+return {id:word.id,dir,choices,hints:[],typed:'',finished:false,outcome:null,selected:null};}
+function createSession(m,s,ids,date){return {mode:m,scope:s,date,ids:ids.slice(),index:0,done:false,reverse:false,revealed:false,questions:m==='card'?[]:ids.map((id,i)=>makeQuestion(wordById(id),i,m))};}
+function startSession(m,s,forcedIds=null){const date=dateNow();const key=sessionKey(date,s,m);let q=forcedIds?null:resumable(s,m);
+if(!q){const ids=forcedIds||scopeIds(s,date);if(!ids.length)return;q=createSession(m,s,ids,date);unitState().sessions[key]=q;save();}
+active=q;activeKey=key;showScreen('study');renderStudy();}
+function normalizeText(s){return String(s||'').normalize('NFC').trim().replace(/\s+/g,' ');}
+function initials(s){const c='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';return Array.from(s).map(x=>{const n=x.charCodeAt(0)-0xac00;return n>=0&&n<11172?c[Math.floor(n/588)]:x;}).join('');}
+function currentWord(){return wordById(active.ids[active.index]);}
+function currentQuestion(){return active.questions[active.index];}
+function stopAudio(){if('speechSynthesis'in window&&(window.speechSynthesis.speaking||window.speechSynthesis.pending))window.speechSynthesis.cancel();utterance=null;}
+function speak(word,status=$('ttsStatus')){if(!('speechSynthesis'in window&&'SpeechSynthesisUtterance'in window)){status.textContent='このブラウザーは音声に対応していません。';return;}stopAudio();const u=new SpeechSynthesisUtterance(word.korean);u.lang='ko-KR';u.rate=.85;const voices=window.speechSynthesis.getVoices();const v=voices.find(v=>v.lang.toLowerCase()==='ko-kr')||voices.find(v=>v.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;utterance=u;status.textContent='音声を準備しています（速度0.85）。';u.onstart=()=>{if(utterance===u)status.textContent='韓国語を再生しています。';};u.onend=()=>{if(utterance===u){utterance=null;status.textContent='';}};u.onerror=()=>{if(utterance===u){utterance=null;status.textContent='音声が聞こえない場合は、消音モード・音量・韓国語音声をご確認ください。';}};window.speechSynthesis.speak(u);}
+function markHint(type){const q=currentQuestion();if(q.finished)return;if(!q.hints.includes(type)){q.hints.push(type);save();}}
+function finishQuestion(outcome,answer){const q=currentQuestion();if(q.finished)return;
+stopAudio();q.finished=true;q.outcome=outcome;q.selected=answer||'';const p=wordProgress(q.id)||{attempts:0,correct:0,wrong:0,independentCorrect:0,hintUses:{audio:0,initial:0,answer:0}};
+p.attempts++;if(outcome==='correct'){p.correct++;if(!q.hints.length)p.independentCorrect++;}else if(outcome==='wrong')p.wrong++;
+for(const h of q.hints)p.hintUses[h]=(p.hintUses[h]||0)+1;
+p.needsReview=outcome!=='correct'||q.hints.length>0;
+p.lastStudyDate=active.date;p.lastOutcome=outcome==='correct'?(q.hints.length?'hint':'correct'):outcome;
+unitState().progress[q.id]=p;save();renderStudy();}
+function renderStudy(){
+  if(!active)return;
+  const m=active.mode,w=currentWord();if(!w)return;
+  $('sessionTag').textContent=titleScope(active.scope);$('studyTitle').textContent=titleMode(m);
+  $('studyMeta').textContent=(active.index+1)+' / '+active.ids.length+'語 ・ '+book.name+' ・ '+active.date;
+  const finished=m==='card'?active.index:active.questions.filter(q=>q.finished).length;
+  progressBar($('sessionBar'),$('sessionFill'),finished,active.ids.length);
+  $('cardUI').hidden=m!=='card';$('mcqUI').hidden=m!=='mcq';$('writtenUI').hidden=m!=='written';
+  $('feedback').hidden=true;$('nextArea').hidden=true;$('ttsStatus').textContent='';
+  $('questionTTS').hidden=true;$('cardAnswerTTS').hidden=true;$('answerStatus').textContent='';
+  document.body.classList.remove('has-next');
+  if(m==='card'){
+    $('questionType').textContent=active.reverse?'日本語':'韓国語';
+    $('questionWord').lang=active.reverse?'ja':'ko';$('questionWord').textContent=active.reverse?w.japanese:w.korean;
+    $('cardAnswer').textContent=active.reverse?w.korean:w.japanese;$('cardAnswer').lang=active.reverse?'ko':'ja';
+    $('cardAnswerBox').hidden=!active.revealed;
+    $('questionTTS').hidden=active.reverse&&active.revealed;
+    $('cardAnswerTTS').hidden=!(active.reverse&&active.revealed);
+    $('cardReveal').textContent=active.revealed?'答えを隠す':'答えを見る';$('cardPrev').disabled=active.index===0;
+    $('cardNext').textContent=active.index===active.ids.length-1?'終了する':'次へ →';
+    $('cardDirection').textContent=active.reverse?'韓国語から練習':'日本語から練習';return;
+  }
+  const q=currentQuestion(),krPrompt=q.dir==='kr-jp';
+  $('questionType').textContent=m==='written'?'日本語を韓国語で書いてください':krPrompt?'韓国語の意味を選んでください':'韓国語を選んでください';
+  $('questionWord').lang=krPrompt?'ko':'ja';$('questionWord').textContent=krPrompt?w.korean:w.japanese;
+  $('questionTTS').hidden=!krPrompt;
+  if(m==='mcq'){
+    $('mcqUI').replaceChildren();
+    const answer=krPrompt?w.japanese:w.korean;
+    for(const option of q.choices){
+      const row=document.createElement('div');row.className='option-row';
+      const b=document.createElement('button');b.type='button';b.className='option';b.lang=krPrompt?'ja':'ko';
+      const label=document.createElement('span');label.className='option-text';label.textContent=option;b.append(label);
+      if(q.finished){
+        b.disabled=true;
+        const isCorrect=option===answer,isWrong=!isCorrect&&option===q.selected;
+        if(isCorrect||isWrong){
+          b.classList.add(isCorrect?'correct':'incorrect');
+          const mark=document.createElement('span');mark.className='option-mark';mark.textContent=isCorrect?'✓':'×';mark.setAttribute('aria-hidden','true');b.append(mark);
+          b.setAttribute('aria-label',option+(isCorrect?'、正解':'、不正解'));
+        }
+      }
+      b.addEventListener('click',()=>finishQuestion(option===answer?'correct':'wrong',option));
+      row.append(b);
+      // 日本語→韓国語は採点後にのみ正しい韓国語の横に発音を表示（出題時の答え漏れ防止）。
+      if(q.finished&&!krPrompt&&option===answer){
+        const play=document.createElement('button');play.type='button';play.className='audio-icon';play.textContent='🔊';play.title='発音を聞く';play.setAttribute('aria-label',w.korean+' の発音を聞く');play.onclick=()=>speak(w);row.append(play);
+      }
+      $('mcqUI').append(row);
+    }
+  }
+  if(m==='written'){
+    $('answerForm').hidden=q.finished;$('writtenResult').hidden=!q.finished;
+    $('answerInput').value=q.typed||'';$('answerInput').disabled=q.finished;$('checkAnswer').disabled=q.finished||!normalizeText(q.typed);
+    for(const id of ['audioHint','initialHint','showAnswer'])$(id).disabled=q.finished;
+    $('hintLine').textContent=q.hints.includes('initial')?'初声ヒント：'+initials(w.korean):q.hints.includes('audio')?'発音ヒントを使用しました。':'';
+    $('writtenCorrectWord').textContent=w.korean;
+  }
+  if(q.finished){
+    const independent=q.outcome==='correct'&&!q.hints.length;
+    // 正解時は短いステータスのみ。不正解時だけ正解と選んだ答えを説明する。
+    $('answerStatus').className=independent?'':q.outcome==='correct'||q.outcome==='answer'?'hint':'bad';
+    $('answerStatus').textContent=independent?'✓ 正解！':q.outcome==='correct'?'✓ ヒントあり':q.outcome==='answer'?'答えを表示':'× 不正解';
+    if(q.outcome==='wrong'){
+      $('feedback').hidden=false;$('feedback').className='feedback bad';
+      $('feedbackTitle').textContent='正しい答え';
+      $('feedbackBody').textContent=w.korean+' ＝ '+w.japanese+(q.selected?' ／ あなたの答え：'+q.selected:'')+'（復習に登録）';
+    }
+    $('nextArea').hidden=false;document.body.classList.add('has-next');
+    $('nextQuestion').textContent=active.index===active.ids.length-1?'結果を見る →':'次の問題へ →';
+  }
+}
+function createWordRow(w,chipText='',chipClass='',target=$('listTTSStatus')){const row=document.createElement('div');row.className='word-row';const text=document.createElement('div');const b=document.createElement('b');b.lang='ko';b.textContent=w.korean;const s=document.createElement('span');s.textContent=w.japanese;text.append(b,s);if(chipText){const c=document.createElement('span');c.className='chip '+chipClass;c.textContent=chipText;text.append(c);}const play=document.createElement('button');play.className='small subtle';play.textContent='🔊';play.setAttribute('aria-label',w.korean+' の発音');play.onclick=()=>speak(w,target);row.append(text,play);return row;}
+function showResults(){active.done=true;save();showScreen('results');const qs=active.questions;const independent=qs.filter(q=>q.outcome==='correct'&&!q.hints.length).length, hint=qs.filter(q=>q.outcome==='correct'&&q.hints.length).length, wrong=qs.length-independent-hint;$('resultScore').textContent=independent+' / '+qs.length;$('resultIndependent').textContent=independent;$('resultHint').textContent=hint;$('resultWrong').textContent=wrong;$('resultDetails').textContent='今回の練習：'+titleScope(active.scope)+' ・ '+titleMode(active.mode)+' ・ '+qs.length+'語';$('resultSaved').textContent=storeOK?'学習記録をこの端末に保存しました。':'記録を永続保存できませんでした。';const rev=qs.filter(q=>q.outcome!=='correct'||q.hints.length);$('resultReviewPanel').hidden=!rev.length;$('resultReviewList').replaceChildren();for(const q of rev){const w=wordById(q.id);const label=q.outcome==='answer'?'答えを表示':q.outcome==='wrong'?'不正解':'ヒント使用';$('resultReviewList').append(createWordRow(w,label,'warn',$('resultTTSStatus')));}}
+function showAll(){showScreen('allWordsView');$('allWordsTag').textContent='全'+unit.items.length+'語';$('allWordsList').replaceChildren();for(const w of unit.items){const a=attempted(w.id),r=needsReview(w.id);$('allWordsList').append(createWordRow(w,r?'要復習':a?'学習済み':'未学習',r?'warn':a?'good':''));}}
+function home(){active=null;activeKey=null;renderHome();$('homeTitle').focus({preventScroll:true});window.scrollTo(0,0);}
+$('book').addEventListener('change',()=>{book=BOOKS.find(x=>x.id===$('book').value)||BOOKS[0];unit=book.units[0];setOptions($('unit'),book.units,unit.id);scope='daily';renderHome();});
+$('unit').addEventListener('change',()=>{unit=book.units.find(x=>x.id===$('unit').value)||book.units[0];scope='daily';renderHome();});
+document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;renderHome();});document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startSession(b.dataset.mode,scope));
+for(const id of ['studyHome','resultHome','goResultsHome','allWordsHome'])$(id).onclick=home;
+$('viewAll').onclick=showAll;
+for(const id of ['questionTTS','cardAnswerTTS','writtenTTS'])$(id).onclick=()=>speak(currentWord());
+$('cardReveal').onclick=()=>{active.revealed=!active.revealed;save();renderStudy();};
+$('cardDirection').onclick=()=>{active.reverse=!active.reverse;active.revealed=false;save();renderStudy();};
+$('cardPrev').onclick=()=>{if(active.index>0){stopAudio();active.index--;active.revealed=false;save();renderStudy();}};
+$('cardNext').onclick=()=>{if(active.index===active.ids.length-1){active.done=true;save();home();}else{stopAudio();active.index++;active.revealed=false;save();renderStudy();}};
+$('answerInput').addEventListener('input',()=>{const q=currentQuestion();if(q.finished)return;q.typed=$('answerInput').value;$('checkAnswer').disabled=!normalizeText(q.typed);save();});
+$('answerInput').addEventListener('keydown',e=>{if((e.isComposing||e.keyCode===229)&&e.key==='Enter')e.preventDefault();});
+$('answerForm').onsubmit=e=>{e.preventDefault();const q=currentQuestion();if(q.finished||!normalizeText(q.typed))return;const w=currentWord();const accepted=[w.korean,...(w.accepted||[])].map(normalizeText);finishQuestion(accepted.includes(normalizeText(q.typed))?'correct':'wrong',q.typed);};
+$('audioHint').onclick=()=>{markHint('audio');$('hintLine').textContent=currentQuestion().hints.includes('initial')?'初声ヒント：'+initials(currentWord().korean):'発音ヒントを使用しました。';speak(currentWord());};
+$('initialHint').onclick=()=>{markHint('initial');$('hintLine').textContent='初声ヒント：'+initials(currentWord().korean);};
+$('showAnswer').onclick=()=>{markHint('answer');finishQuestion('answer',currentQuestion().typed);};
+$('nextQuestion').onclick=()=>{if(!currentQuestion().finished)return;stopAudio();if(active.index+1===active.ids.length)showResults();else{active.index++;save();renderStudy();$('studyTitle').focus({preventScroll:true});window.scrollTo(0,0);}};
+$('retrySame').onclick=()=>{const m=active.mode,s=active.scope,ids=active.ids.slice();startSession(m,s,ids);};
+$('applyDate').onclick=()=>{if(validDate($('testDate').value))setTestDate($('testDate').value);};
+$('nextDay').onclick=()=>setTestDate(nextDate(dateNow()));
+$('currentDay').onclick=()=>setTestDate(null);
+$('resetProgress').onclick=()=>{if(!confirm('この試験版の学習記録をすべて消去しますか？ 他の学習館の記録には影響しません。'))return;state={version:1,units:{}};testDate=null;try{localStorage.removeItem(TEST_DATE_KEY);}catch(e){storeOK=false;}scope='daily';save();renderHome();};
+window.addEventListener('pagehide',stopAudio);
+window.addEventListener('focus',()=>{if(currentScreen==='home'&&!testDate&&$('testDate').value!==localToday())renderHome();});
+readStorage();setOptions($('book'),BOOKS,book.id);setOptions($('unit'),book.units,unit.id);renderHome();
+</script>
+</body>
+</html>
