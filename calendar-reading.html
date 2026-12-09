@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>カレンダーで練習する｜ON 学習館</title>
+  <meta name="description" content="日付と曜日を韓国語で読み、ハングルと音声で確かめる練習です。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='5' width='26' height='25' rx='5' fill='%236e927b'/%3E%3Cpath d='M3 13h26M10 2v7M22 2v7' stroke='white' stroke-width='3'/%3E%3Ctext x='16' y='25' fill='white' font-size='12' text-anchor='middle'%3EON%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./hub.css">
+  <style>
+    :root {
+      --bg-color: #f2f7f4;
+      --card-bg: #ffffff;
+      --header-bg: #6e927b;
+      --border-color: #e3ebe5;
+      --text-main: #222222;
+      --sat-color: #2563eb;
+      --sun-color: #dc2626;
+      --highlight-bg: #dcfce7;
+      --highlight-border: #4ade80;
+
+      /* 지정된 가독성 색상 체계 */
+      --num-color: #7c3aed;      /* 숫자 및 한글 숫자: 보라색 */
+      --unit-color: #0f766e;     /* 년, 월, 일: 진한 청록색 */
+      --weekday-color: #2563eb;  /* 요일: 파란색 */
+    }
+
+    * {
+      box-sizing: border-box;
+
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-color);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      padding: 24px 16px;
+    }
+
+    .calendar-container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: 0 16px 36px rgba(46, 74, 56, 0.08);
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+    }
+
+    .spiral-binder {
+      height: 20px;
+      background: #e8eee9;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 20px;
+      border-bottom: 1px solid #dbe4dc;
+    }
+
+    .spiral-hole {
+      width: 12px;
+      height: 12px;
+      background: #bccbc0;
+      border-radius: 50%;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .calendar-header {
+      background: var(--header-bg);
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .select-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    select {
+      background-color: #ffffff;
+      color: #2e4a38;
+      border: 1px solid #d2ded5;
+      outline: none;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: none;
+      color: #ffffff;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.25;
+      cursor: not-allowed;
+    }
+
+    .weekdays-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #f7faf8;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .weekday { color: #526357; }
+    .weekday.sat { color: var(--sat-color); }
+    .weekday.sun { color: var(--sun-color); }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 12px 10px;
+      gap: 6px;
+    }
+
+    .day-cell {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-main);
+      background-color: #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .day-cell:hover:not(.empty) {
+      background-color: #ebf3ee;
+      transform: scale(1.05);
+    }
+
+    .day-cell.sat { color: var(--sat-color) !important; }
+    .day-cell.sun { color: var(--sun-color) !important; }
+
+    .day-cell.empty {
+      cursor: default;
+      background: transparent;
+    }
+
+    .day-cell.selected {
+      background-color: var(--highlight-bg) !important;
+      border: 2px solid var(--highlight-border);
+      color: #15803d !important;
+      font-weight: 900;
+    }
+
+    /* 하단 정보 카드 */
+    .info-card {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 18px;
+      background: #ffffff;
+      padding: 20px 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(46, 74, 56, 0.05);
+      border: 1px solid var(--border-color);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .date-row-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .info-date {
+      font-size: 21px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease;
+      min-height: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.3;
+    }
+
+    .info-date.clickable:hover {
+      background-color: #f3f4f6;
+    }
+
+    .info-date.default-msg {
+      color: var(--num-color);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    /* 소리 마크(TTS) 버튼 */
+    .voice-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #cfe0d5;
+      background: #f0fdf4;
+      color: #166534;
+      font-size: 19px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .voice-btn:hover {
+      background: #dcfce7;
+      transform: scale(1.1);
+    }
+
+    .voice-btn.speaking {
+      animation: pulse 1s infinite alternate;
+      background: #bbf7d0;
+      border-color: #4ade80;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4); }
+      100% { transform: scale(1.15); box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+    }
+
+    .c-num {
+      color: var(--num-color);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .c-unit {
+      color: var(--unit-color);
+      font-size: 22px;
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .c-weekday {
+      color: var(--weekday-color);
+      font-size: 22px;
+      font-weight: 800;
+      margin-left: 2px;
+    }
+
+    .info-desc {
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    /* 버튼 컨트롤 그룹 */
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .action-btn {
+      background: #f1f5f3;
+      color: #3f624d;
+      border: 1.5px solid #cfe0d5;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: #e1ede5;
+      color: #284233;
+      transform: translateY(-1px);
+    }
+
+    .action-btn.random-btn {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #4338ca;
+    }
+
+    .action-btn.random-btn:hover {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+    .school-footer { width:100%; max-width:440px; text-align:center; margin-top:24px; color:#526357; font-size:15px; letter-spacing:.04em; }
+    .app-heading { margin:0 0 5px; font-size:23px; color:#2e4a38; text-align:center; }
+    .app-intro { max-width:440px; text-align:center; color:#526357; font-size:14px; line-height:1.7; margin:0 0 18px; }
+    .day-cell { border:0; font-family:inherit; padding:0; }
+    .info-date { border:0; background:none; font-family:inherit; }
+    .voice-status { font-size:13px; color:#526357; line-height:1.6; margin-top:10px; min-height:1em; }
+    .voice-btn { width:44px; height:44px; }
+    .nav-btn { width:40px; height:40px; }
+    button:focus-visible,select:focus-visible { outline:3px solid #d19b24; outline-offset:3px; }
+    .date-row-wrapper { max-width:100%; }
+    .select-group { min-width:0; }
+    select { max-width:100%; }
+    @media (max-width:360px) {
+      body { padding:16px 8px; }
+      .calendar-header { padding:14px 10px; }
+      select { padding:7px 6px; }
+      .days-grid { gap:3px; padding:10px 6px; }
+      .day-cell { font-size:17px; }
+      .info-card { padding:16px 10px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .voice-btn.speaking { animation:none; } }
+    /* Student view keeps the original calendar and reading data. */
+    body.calendar-page { display:block; padding:0; color:var(--ink); background:var(--paper); font-family:inherit; }
+    .calendar-practice { width:min(100% - 1.5rem, 30rem); margin:1.35rem auto 2rem; display:flex; flex-direction:column; align-items:stretch; }
+    .calendar-practice .app-heading { text-align:start; font-size:clamp(1.55rem,4vw,1.85rem); }
+    .calendar-practice .app-intro { max-width:none; text-align:start; font-size:1.06rem; margin: .35rem 0 .9rem; }
+    .calendar-container,.info-card { max-width:none; }
+    .calendar-header { background:var(--green); flex-wrap:wrap; gap:.3rem; }
+    .nav-btn,.calendar-header select { min-height:2.75rem; }
+    .weekdays-grid,.days-grid { grid-template-columns:repeat(7,minmax(0,1fr)); }
+    .weekdays-grid { padding-inline:10px; gap:6px; }
+    .info-card { margin-top:.7rem; padding:1rem; }
+    .date-row-wrapper { flex-direction:column; width:100%; gap:.5rem; margin:0; }
+    .info-date { width:100%; line-height:1.5; overflow-wrap:anywhere; color:var(--ink); }
+    .info-date:not(:disabled) { color:var(--ink); border:1px solid var(--line); background:var(--paper); }
+    .info-date:disabled { cursor:default; opacity:1; color:var(--muted); font-size:1.08rem; }
+    .reading-action { flex-basis:100%; font-size:1rem; color:var(--deep); text-decoration:underline; text-underline-offset:.18em; font-weight:700; }
+    .date-part { display:inline-block; }
+    .c-num,.c-unit,.c-weekday { font-size:clamp(1.15rem,4.3vw,1.45rem); margin:0; }
+    .date-part,.c-weekday { margin-inline:.15em; }
+    .voice-btn { width:auto; min-height:3.25rem; height:auto; border-radius:.65rem; padding:.45rem 1.3rem; gap:.45em; font:inherit; font-weight:700; color:var(--deep); }
+    .voice-btn svg { width:1.25rem; height:1.25rem; flex:none; }
+    .info-desc:empty,.voice-status:empty { display:none; }
+    .voice-status { font-size:1rem; margin-top:.5rem; }
+    .info-desc { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); }
+    .card-actions { margin-top:.8rem; }
+    .action-btn { min-height:2.8rem; font:inherit; font-weight:650; font-size:1rem; }
+    .practice-links { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem .8rem; margin-top:.8rem; }
+    @media (max-width:360px) {
+      .calendar-header { padding-inline:.45rem; }
+      .weekdays-grid { gap:3px; padding-inline:6px; }
+      .calendar-practice { width:calc(100% - 1rem); }
+    }
+  </style>
+</head>
+<body class="calendar-page">
+  <a class="skip" href="#practice">練習へ</a>
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="monogram" aria-hidden="true">ON</span>韓国語教室 ON</div>
+    <a class="back" href="./index.html">学習館ホームへ</a>
+  </div></header>
+  <main id="practice" class="calendar-practice">
+    <h1 class="app-heading">カレンダーで練習する</h1>
+    <p class="app-intro">日付を選んで、まず韓国語で読んでみましょう。カレンダーの下で読み方と音声を確認できます。</p>
+    <noscript><p>日付を選ぶには、ブラウザの JavaScript をオンにしてください。</p></noscript>
+  <div class="calendar-container">
+    <div class="spiral-binder">
+      <div class="spiral-hole"></div>
+      <div class="spiral-hole"></div>
+      <div class="spiral-hole"></div>
+      <div class="spiral-hole"></div>
+      <div class="spiral-hole"></div>
+      <div class="spiral-hole"></div>
+      <div class="spiral-hole"></div>
+    </div>
+
+    <div class="calendar-header">
+      <button class="nav-btn" id="prevBtn" type="button" aria-label="이전 달 / 前の月">&lt;</button>
+      <div class="select-group" lang="ko">
+        <select id="yearSelect" aria-label="연도 / 年">
+          <option value="2026" selected>2026년</option>
+          <option value="2027">2027년</option>
+        </select>
+        <select id="monthSelect" aria-label="월 / 月">
+          <option value="1">1월</option>
+          <option value="2">2월</option>
+          <option value="3">3월</option>
+          <option value="4">4월</option>
+          <option value="5">5월</option>
+          <option value="6">6월</option>
+          <option value="7">7월</option>
+          <option value="8">8월</option>
+          <option value="9" selected>9월</option>
+          <option value="10">10월</option>
+          <option value="11">11월</option>
+          <option value="12">12월</option>
+        </select>
+      </div>
+      <button class="nav-btn" id="nextBtn" type="button" aria-label="다음 달 / 次の月">&gt;</button>
+    </div>
+
+    <div class="weekdays-grid" lang="ko">
+      <div class="weekday">월</div>
+      <div class="weekday">화</div>
+      <div class="weekday">수</div>
+      <div class="weekday">목</div>
+      <div class="weekday">금</div>
+      <div class="weekday sat">토</div>
+      <div class="weekday sun">일</div>
+    </div>
+
+    <div class="days-grid" id="daysContainer"></div>
+  </div>
+
+  <div class="info-card">
+    <div class="date-row-wrapper">
+      <button type="button" class="info-date default-msg" id="selectedDateText" disabled>日付を選んでください</button>
+      <button class="voice-btn" id="voiceBtn" type="button" aria-label="音声を聞く"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>音声を聞く</button>
+    </div>
+    
+    <div class="info-desc" id="selectedDescText" lang="ko" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="voice-status" id="voiceStatus" role="status" aria-live="polite"></div>
+    <div class="card-actions">
+      <button class="action-btn random-btn" id="btnRandomDate" type="button">
+        日付をランダムに選ぶ
+      </button>
+      <button class="action-btn" id="btnFullReset" type="button">
+        最初からやり直す
+      </button>
+    </div>
+  </div>
+
+  <nav class="practice-links" aria-label="練習のあとに">
+    <a class="back" href="./index.html">学習館ホームへ</a>
+    <a class="back" href="./help.html#sound">音が出ないとき</a>
+  </nav>
+  </main>
+
+  <script>
+    const yearSelect = document.getElementById('yearSelect');
+    const monthSelect = document.getElementById('monthSelect');
+    const daysContainer = document.getElementById('daysContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const selectedDateText = document.getElementById('selectedDateText');
+    const selectedDescText = document.getElementById('selectedDescText');
+    const btnFullReset = document.getElementById('btnFullReset');
+    const btnRandomDate = document.getElementById('btnRandomDate');
+    const voiceBtn = document.getElementById('voiceBtn');
+
+    let currentYear = 2026;
+    let currentMonth = 9;
+    let selectedDay = null;
+    let isKoreanMode = false;
+
+    const dayNames = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+    function numberToKorean(n) {
+      const units = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+      if (n < 10) return units[n];
+      if (n === 10) return '십';
+      if (n < 20) return '십' + units[n % 10];
+      if (n === 20) return '이십';
+      if (n < 30) return '이십' + units[n % 10];
+      if (n === 30) return '삼십';
+      return '삼십' + units[n % 10];
+    }
+
+    const voiceStatus = document.getElementById('voiceStatus');
+    let koreanVoice = null;
+    let speechSerial = 0;
+    let activeUtterance = null;
+
+    function refreshKoreanVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices().filter(voice => /^ko(?:[-_]|$)/i.test(voice.lang));
+      koreanVoice = voices.find(voice => voice.default) || voices.find(voice => voice.localService) || voices[0] || null;
+    }
+    if ('speechSynthesis' in window) {
+      refreshKoreanVoice();
+      window.speechSynthesis.addEventListener?.('voiceschanged', refreshKoreanVoice);
+    }
+
+    function stopSpeech() {
+      speechSerial++;
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      activeUtterance = null;
+      voiceBtn.classList.remove('speaking');
+      voiceBtn.setAttribute('aria-pressed', 'false');
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance !== 'function') {
+        voiceStatus.textContent = 'このブラウザでは音声を利用できません。「読み方を見る」で確認してください。';
+        return;
+      }
+      stopSpeech();
+      refreshKoreanVoice();
+      const serial = speechSerial;
+      const utterance = new SpeechSynthesisUtterance(text);
+      activeUtterance = utterance;
+      utterance.lang = 'ko-KR';
+      if (koreanVoice) utterance.voice = koreanVoice;
+      utterance.rate = 0.85;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      utterance.onstart = () => {
+        if (serial !== speechSerial) return;
+        voiceBtn.classList.add('speaking');
+        voiceBtn.setAttribute('aria-pressed', 'true');
+        voiceStatus.textContent = '再生中';
+      };
+      utterance.onend = () => {
+        if (serial !== speechSerial) return;
+        voiceBtn.classList.remove('speaking');
+        voiceBtn.setAttribute('aria-pressed', 'false');
+        activeUtterance = null;
+        voiceStatus.textContent = 'もう一度聞いて、声に出して読んでみましょう。';
+      };
+      utterance.onerror = event => {
+        if (serial !== speechSerial) return;
+        voiceBtn.classList.remove('speaking');
+        activeUtterance = null;
+        voiceBtn.setAttribute('aria-pressed', 'false');
+        if (event.error === 'canceled' || event.error === 'interrupted') return;
+        voiceStatus.textContent = '音声を再生できませんでした。端末の韓国語音声の設定を確認してください。';
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // 화면은 올바른 표기로, 음성 입력은 발음 변화를 반영합니다.
+    const spokenMonths = ['', '이뤌', '이월', '사뭘', '사월', '오월', '유월', '치뤌', '파뤌', '구월', '시월', '시비뤌', '시비월'];
+    const spokenDays = ['', '이릴', '이일', '사밀', '사일', '오일', '유길', '치릴', '파릴', '구일', '시빌', '시비릴', '시비일', '십싸밀', '십싸일', '시보일', '심뉴길', '십치릴', '십파릴', '십꾸일', '이시빌', '이시비릴', '이시비일', '이십싸밀', '이십싸일', '이시보일', '이심뉴길', '이십치릴', '이십파릴', '이십꾸일', '삼시빌', '삼시비릴'];
+    const spokenWeekdays = ['이료일', '워료일', '화요일', '수요일', '모교일', '그묘일', '토요일'];
+
+    function getCurrentSpeechText() {
+      if (!selectedDay) return '';
+      const weekday = new Date(currentYear, currentMonth - 1, selectedDay).getDay();
+      const year = currentYear === 2026 ? '이천이심늉년' : '이천이십칠련';
+      // 쉼표로 년·월·일·요일을 구분하고 숫자와 단위는 붙여 읽습니다.
+      return year + ', ' + spokenMonths[currentMonth] + ', ' + spokenDays[selectedDay] + ', ' + spokenWeekdays[weekday] + '.';
+    }
+
+    function renderCalendar() {
+      daysContainer.innerHTML = '';
+
+      const firstDate = new Date(currentYear, currentMonth - 1, 1);
+      const startDay = firstDate.getDay();
+
+      const emptyCount = (startDay + 6) % 7;
+      const totalDays = new Date(currentYear, currentMonth, 0).getDate();
+
+      for (let i = 0; i < emptyCount; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'day-cell empty';
+        daysContainer.appendChild(empty);
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.lang = 'ko';
+        cell.setAttribute('aria-label', currentYear + '년 ' + currentMonth + '월 ' + d + '일');
+        cell.setAttribute('aria-pressed', String(selectedDay === d));
+        cell.className = 'day-cell';
+        cell.innerText = String(d);
+
+        const thisDate = new Date(currentYear, currentMonth - 1, d);
+        const dayOfWeek = thisDate.getDay();
+
+        if (dayOfWeek === 6) cell.classList.add('sat');
+        if (dayOfWeek === 0) cell.classList.add('sun');
+
+        if (selectedDay === d) {
+          cell.classList.add('selected');
+        }
+
+        cell.addEventListener('click', () => {
+          stopSpeech();
+          voiceStatus.textContent = ''; 
+          if (selectedDay === d) {
+            isKoreanMode = !isKoreanMode;
+          } else {
+            selectedDay = d;
+            isKoreanMode = false;
+          }
+          const previous = daysContainer.querySelector('[aria-pressed="true"]');
+          if (previous && previous !== cell) {
+            previous.classList.remove('selected');
+            previous.setAttribute('aria-pressed', 'false');
+          }
+          cell.classList.add('selected');
+          cell.setAttribute('aria-pressed', 'true');
+          updateDisplay();
+        });
+
+        daysContainer.appendChild(cell);
+      }
+
+      prevBtn.disabled = (currentYear === 2026 && currentMonth === 1);
+      nextBtn.disabled = (currentYear === 2027 && currentMonth === 12);
+    }
+
+    function updateDisplay() {
+      if (!selectedDay) return;
+
+      const dateObj = new Date(currentYear, currentMonth - 1, selectedDay);
+      const dayOfWeek = dateObj.getDay();
+      const dayName = dayNames[dayOfWeek];
+
+      selectedDateText.classList.remove('default-msg');
+      selectedDateText.classList.add('clickable');
+      voiceBtn.style.display = 'inline-flex';
+
+      if (isKoreanMode) {
+        const yearKorean = currentYear === 2026 ? '이천이십육' : '이천이십칠';
+        let monthKorean = '';
+        if (currentMonth === 6) monthKorean = '유';
+        else if (currentMonth === 10) monthKorean = '시';
+        else monthKorean = numberToKorean(currentMonth);
+
+        const dayKorean = numberToKorean(selectedDay);
+
+        selectedDateText.innerHTML = `
+          <span class="date-part" lang="ko"><span class="c-num">${yearKorean}</span><span class="c-unit">년</span></span>
+          <span class="date-part" lang="ko"><span class="c-num">${monthKorean}</span><span class="c-unit">월</span></span>
+          <span class="date-part" lang="ko"><span class="c-num">${dayKorean}</span><span class="c-unit">일</span></span>
+          <span class="c-weekday" lang="ko">${dayName}</span>
+        `;
+      } else {
+        selectedDateText.innerHTML = `
+          <span class="date-part" lang="ko"><span class="c-num">${currentYear}</span><span class="c-unit">년</span></span>
+          <span class="date-part" lang="ko"><span class="c-num">${currentMonth}</span><span class="c-unit">월</span></span>
+          <span class="date-part" lang="ko"><span class="c-num">${selectedDay}</span><span class="c-unit">일</span></span>
+          <span class="c-weekday" lang="ko">(${dayName})</span>
+        `;
+      }
+
+      selectedDescText.textContent = selectedDateText.textContent.trim().replace(/\s+/g, ' ');
+      selectedDateText.disabled = false;
+      const prompt = document.createElement('span');
+      prompt.className = 'reading-action';
+      prompt.textContent = isKoreanMode ? '数字に戻す' : '読み方を見る';
+      selectedDateText.appendChild(prompt);
+    }
+
+    selectedDateText.addEventListener('click', () => {
+      if (!selectedDay) return;
+      isKoreanMode = !isKoreanMode;
+      updateDisplay();
+    });
+
+    voiceBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const textToSpeak = getCurrentSpeechText();
+      if (textToSpeak) {
+        speakText(textToSpeak);
+      }
+    });
+
+    // 임의 날짜 선택 (랜덤 기능)
+    btnRandomDate.addEventListener('click', () => {
+      stopSpeech();
+      voiceStatus.textContent = ''; 
+
+      // 지원되는 년도(2026, 2027) 중 랜덤 선택
+      const years = [2026, 2027];
+      currentYear = years[Math.floor(Math.random() * years.length)];
+      
+      // 1 ~ 12월 중 랜덤 선택
+      currentMonth = Math.floor(Math.random() * 12) + 1;
+
+      // 선택된 연/월의 총 일수 계산 후 날짜 랜덤 선택
+      const daysInMonth = new Date(currentYear, currentMonth, 0).getDate();
+      selectedDay = Math.floor(Math.random() * daysInMonth) + 1;
+
+      isKoreanMode = false;
+
+      // 셀렉트박스 및 UI 동기화
+      yearSelect.value = currentYear;
+      monthSelect.value = currentMonth;
+
+      renderCalendar();
+      updateDisplay();
+    });
+
+    function clearSelection() {
+      stopSpeech();
+      voiceStatus.textContent = ''; 
+      selectedDay = null;
+      isKoreanMode = false;
+      selectedDateText.classList.remove('clickable');
+      selectedDateText.classList.add('default-msg');
+      selectedDateText.textContent = '日付を選んでください';
+      selectedDateText.disabled = true;
+      voiceBtn.style.display = 'none';
+      voiceBtn.classList.remove('speaking');
+      selectedDescText.textContent = '';
+    }
+
+    function fullReset() {
+      currentYear = 2026;
+      currentMonth = 9;
+      yearSelect.value = currentYear;
+      monthSelect.value = currentMonth;
+      clearSelection();
+      renderCalendar();
+    }
+
+    btnFullReset.addEventListener('click', fullReset);
+
+    yearSelect.addEventListener('change', (e) => {
+      currentYear = parseInt(e.target.value, 10);
+      clearSelection();
+      renderCalendar();
+    });
+
+    monthSelect.addEventListener('change', (e) => {
+      currentMonth = parseInt(e.target.value, 10);
+      clearSelection();
+      renderCalendar();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentMonth === 1) {
+        if (currentYear > 2026) {
+          currentYear--;
+          currentMonth = 12;
+        }
+      } else {
+        currentMonth--;
+      }
+      syncSelectors();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentMonth === 12) {
+        if (currentYear < 2027) {
+          currentYear++;
+          currentMonth = 1;
+        }
+      } else {
+        currentMonth++;
+      }
+      syncSelectors();
+    });
+
+    function syncSelectors() {
+      yearSelect.value = currentYear;
+      monthSelect.value = currentMonth;
+      clearSelection();
+      renderCalendar();
+    }
+
+    window.addEventListener('pagehide', stopSpeech);
+    const context = document.modelContext;
+    if (context?.registerTool) {
+      const lifecycle = new AbortController();
+      const register = tool => {
+        try { Promise.resolve(context.registerTool(tool, { signal: lifecycle.signal })).catch(console.error); }
+        catch (error) { console.error(error); }
+      };
+      register({ name: 'select_calendar_date', description: 'Select a valid date on the visible 2026–2027 practice calendar without playing audio.', inputSchema: { type: 'object', properties: { year:{type:'integer',enum:[2026,2027]}, month:{type:'integer',minimum:1,maximum:12}, day:{type:'integer',minimum:1,maximum:31} }, required:['year','month','day'],additionalProperties:false }, annotations:{readOnlyHint:false}, execute: input => {
+        if (!input || ![2026,2027].includes(input.year) || !Number.isInteger(input.month) || input.month<1 || input.month>12 || !Number.isInteger(input.day) || input.day<1 || input.day>new Date(input.year,input.month,0).getDate()) throw new Error('A valid date in 2026–2027 is required.');
+        stopSpeech(); currentYear=input.year; currentMonth=input.month; selectedDay=input.day; isKoreanMode=false;
+        yearSelect.value=currentYear; monthSelect.value=currentMonth; renderCalendar(); updateDisplay();
+        return { year:currentYear,month:currentMonth,day:selectedDay,weekday:dayNames[new Date(currentYear,currentMonth-1,selectedDay).getDay()] };
+      }});
+      window.addEventListener('pagehide',()=>lifecycle.abort(),{once:true});
+    }
+    renderCalendar();
+  </script>
+</body>
+</html>
