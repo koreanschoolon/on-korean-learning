@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>時間の読み方｜ON 学習館</title>
+  <link rel="stylesheet" href="./hub.css">
+  <link rel="stylesheet" href="./practice.css">
+  <script src="./time-reading.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">練習へ</a>
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="monogram" aria-hidden="true">ON</span>韓国語教室 ON</div>
+    <a class="back" href="./index.html">学習館ホームへ</a>
+  </div></header>
+  <main id="main" class="shell guide practice">
+    <h1>時間の読み方</h1>
+    <p class="intro">何時何分かを韓国語で言ってみましょう。</p>
+    <section>
+      <h2>時と分で数え方が違います</h2>
+      <p>「時」には <strong lang="ko">한 시、두 시、세 시、네 시</strong> のように固有数詞を使います。<br>「分」には <strong lang="ko">일 분、이 분、삼 분</strong> のように漢数詞を使います。</p>
+      <ul class="examples">
+        <li>9:00　<strong lang="ko">아홉 시</strong></li>
+        <li>4:05　<strong lang="ko">네 시 오 분</strong></li>
+        <li>3:30　<strong lang="ko">세 시 삼십 분</strong> または <strong lang="ko">세 시 반</strong></li>
+      </ul>
+    </section>
+    <section>
+      <h2>時計を読んでみる</h2>
+      <p>時刻を選ぶか、問題を出して練習できます。声に出して読んでから、答えを確認しましょう。</p>
+      <div class="clock-controls">
+        <label>時<select id="hours"></select></label>
+        <label>分<select id="minutes"></select></label>
+      </div>
+      <p class="clock-face" id="clock-face" aria-live="polite" aria-atomic="true">3:30</p>
+      <div class="clock-actions">
+        <button class="primary" id="show-time" type="button" aria-expanded="false" aria-controls="time-answer">読み方を見る</button>
+        <button id="random-time" type="button">別の問題を出す</button>
+      </div>
+      <div class="clock-answer" id="time-answer" hidden>
+        <p class="time-text" id="time-reading" lang="ko"></p>
+        <p id="half-reading" hidden>30分は <strong id="half-time" lang="ko"></strong> とも言えます。</p>
+        <div class="clock-actions">
+          <button type="button" id="speak-time">音声を聞く</button>
+          <button type="button" id="speak-half" hidden>「半」の音声を聞く</button>
+        </div>
+        <p class="speech-status" id="speech-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

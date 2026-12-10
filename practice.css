@@ -1,0 +1,31 @@
+.practice { max-width: 44rem; }
+.practice [lang="ko"] { overflow-wrap: anywhere; }
+.practice h1 { margin-bottom: .75rem; }
+.practice .intro { margin: 0 0 1.5rem; color: var(--muted); }
+.practice h3 { margin: 1rem 0 .4rem; font-size: 1.12rem; }
+.examples { margin: .6rem 0; padding-inline-start: 1.4rem; }
+.examples li + li { margin-top: .35rem; }
+.practice details { margin-top: .85rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+.practice summary { min-height: 2.75rem; padding-block: .5rem; cursor: pointer; color: var(--deep); font-weight: 700; }
+.practice details p:last-child { margin-bottom: .4rem; }
+.practice-question { min-width: 0; margin: 1rem 0 0; padding: .8rem 0 0; border: 0; border-top: 1px solid var(--line); }
+.practice-question legend { float: left; width: 100%; padding: 0; font-weight: 700; }
+.practice-question legend + p { clear: both; }
+.practice-question .prompt { padding-block: .25rem .3rem; }
+.practice-question .feedback:empty { margin: 0; }
+.practice-question .answer-key { color: var(--deep); }
+.choice-row, .clock-actions, .clock-controls { display: flex; flex-wrap: wrap; gap: .65rem; }
+.practice button, .practice select { min-height: 3rem; border: 1px solid var(--line); border-radius: .65rem; font: inherit; color: var(--deep); background: var(--wash); padding: .35rem .85rem; }
+.practice button { cursor: pointer; font-weight: 700; }
+.practice button:focus-visible, .practice select:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.practice button[aria-pressed="true"] { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
+.practice button.primary { color: white; background: var(--green); border-color: var(--green); }
+.clock-controls > label { display: grid; gap: .25rem; font-weight: 650; }
+.clock-controls select { min-width: 5rem; }
+.clock-face { margin: 1rem 0; font-size: clamp(2.2rem, 9vw, 3.5rem); font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--deep); }
+.clock-answer { padding: .75rem .85rem; margin-top: .85rem; background: var(--wash); border-radius: .65rem; }
+.clock-answer p:first-child { margin-top: 0; }
+.clock-answer p:last-child { margin-bottom: 0; }
+.clock-answer .time-text { font-size: 1.25rem; font-weight: 700; }
+.clock-answer .clock-actions { margin-top: .65rem; }
+.clock-answer .speech-status:empty { margin: 0; }
