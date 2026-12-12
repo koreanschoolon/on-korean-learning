@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>使い方・よくある質問｜ON 学習館</title>
   <link rel="stylesheet" href="./hub.css">
+  <style>
+    .faq-item { background: #fff; border: 1px solid var(--line); border-radius: 1rem; margin-bottom: .75rem; scroll-margin-top: 1rem; }
+    .faq-item summary { padding: .9rem 1.15rem; min-height: 3rem; color: var(--deep); font-size: 1.125rem; font-weight: 700; line-height: 1.5; cursor: pointer; }
+    .faq-item[open] summary { border-bottom: 1px solid var(--line); }
+    .faq-content { padding: .65rem 1.15rem 1.1rem; }
+    .faq-content h2 { margin: 1rem 0 .35rem; font-size: 1.05rem; }
+    .faq-content ol, .faq-content ul { padding-inline-start: 1.5rem; }
+    .faq-content li + li { margin-top: .45rem; }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">本文へ</a>
@@ -14,17 +23,81 @@
   </div></header>
   <main id="main" class="shell guide">
     <h1>使い方・よくある質問</h1>
-    <section id="sound" class="audio-help">
-      <h2>音が出ないとき</h2>
-      <p>まず端末の音量と、イヤホンなどの接続先を確認してください。</p>
-      <p><strong>教科書の音声</strong>は、教科書と課を選び、動画の再生ボタンを押してください。再生できないときは「YouTubeで開く」からも聞けます。</p>
-      <p><strong>カレンダー</strong>は、日付を選んで「音声を聞く」を押してください。聞こえないときも「読み方を見る」でハングルを確認できます。</p>
-    </section>
-    <section>
-      <h2>初めての方へ</h2>
-      <p>日付を声に出して読みたい方は、<a href="./calendar-reading.html">カレンダーで練習する</a> を選んでください。</p>
-      <p>授業で使った音声をもう一度聞きたい方は、<a href="./audio.html">教科書の音声を聞く</a> を選んでください。</p>
-    </section>
+    <details class="faq-item">
+      <summary>練習したい内容を探す</summary>
+      <div class="faq-content">
+        <p><a href="./vocab-practice/index.html">語彙れんしゅう</a>では、カレンダーや時計を使って、日付・曜日・時刻の読み方を練習できます。教科書の単語を復習する練習も、今後ここに追加します。</p>
+        <p><a href="./grammar/index.html">文法れんしゅう</a>では、ㅂ変則活用や「ㅡ」の脱落を練習できます。似ている文法の使い分けも、今後ここに追加します。</p>
+        <p>授業で使った音声を聞き直したいときは、<a href="./audio.html">教科書の音声</a>を開いてください。</p>
+      </div>
+    </details>
+    <details class="faq-item" id="line-browser">
+      <summary>LINEでうまく動かないとき</summary>
+      <div class="faq-content">
+        <ol>
+          <li>LINEで学習館を開き、画面右下の「︙」（点が3つのメニュー）をタップします。</li>
+          <li>「デフォルトのブラウザで開く」または「ブラウザで開く」を選びます。</li>
+        </ol>
+        <p>開き直しても音が出ないなど、うまくいかないときは <strong>Google Chrome</strong> をお試しください。メニューが見当たらないときや Chrome で開きたいときは、LINEのトーク画面でリンクを長押ししてコピーし、Chromeのアドレス欄に貼り付けて開きます。</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>スマートフォンのホーム画面に追加する</summary>
+      <div class="faq-content">
+        <p>学習館のトップページをChromeで開き、次の手順で追加すると、次回からホーム画面のアイコンをタップするだけで開けます。</p>
+        <ul>
+          <li><strong>iPhone</strong>　共有ボタン（□に上向きの矢印）から「ホーム画面に追加」を選び、「追加」をタップします。</li>
+          <li><strong>Android</strong>　Chromeの「︙」を開き、「ホーム画面に追加」または「インストールしてショートカットを作成」から、画面の案内に沿って追加します。</li>
+        </ul>
+      </div>
+    </details>
+    <details class="faq-item" id="sound">
+      <summary>音が出ないとき</summary>
+      <div class="faq-content">
+        <p>まず端末の音量と、イヤホンなどの接続先を確認してください。</p>
+        <p><strong>教科書の音声</strong>は、教科書と課を選び、動画の再生ボタンを押してください。再生できないときは「YouTubeで開く」からも聞けます。</p>
+        <p><strong>カレンダー</strong>では日付を選び、「音声を聞く」を押します。<strong>時間の読み方</strong>では「読み方を見る」を押すと音声ボタンが出ます。どちらも「読み方を見る」でハングルを確認できます。</p>
+        <p>教科書の音声だけは聞こえる場合は、<a href="#practice-audio">語彙れんしゅうの音声設定</a>をご覧ください。</p>
+        <p>LINEの中で開いている場合は、<a href="#line-browser">ブラウザで開き直す手順</a>をご覧ください。</p>
+      </div>
+    </details>
+    <details class="faq-item" id="practice-audio">
+      <summary>教科書の音声は聞けるのに、語彙れんしゅうでは音が出ないとき</summary>
+      <div class="faq-content">
+        <p>カレンダーや時間の読み方では、スマートフォンの読み上げ機能を使います。韓国語のキーボードを追加済みでも、読み上げ用の音声は別に設定します。</p>
+        <h2>Androidの場合</h2>
+        <ol>
+          <li>「設定」を開き、検索欄に「読み上げ」と入力して、「テキスト読み上げの設定」を開きます。機種によって項目名が異なります。</li>
+          <li>読み上げエンジンの設定を開き、「音声データをインストール」から「韓国語」を追加します。韓国語が見つからなければ、別の読み上げエンジンをお試しください。</li>
+          <li>読み上げの言語を「韓国語」にして、「再生」で声を確認します。そのあと、Chromeで学習館を開き直し、「音声を聞く」を押します。</li>
+        </ol>
+        <h2>iPhoneの場合</h2>
+        <ol>
+          <li>「設定」→「アクセシビリティ」→「リーダーと読み上げ」を開きます。iOSのバージョンによっては「読み上げコンテンツ」と表示されます。</li>
+          <li>「声」から「韓国語」を選びます。ダウンロードのボタンが表示されている場合は、タップして完了を待ちます。</li>
+          <li>SafariやChromeで学習館を開き直し、「音声を聞く」を押します。</li>
+        </ol>
+        <p>それでも聞こえない場合は、「読み方を見る」でハングルを確認できます。お困りのときは、講師にお知らせください。</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>リクエストをお聞かせください</summary>
+      <div class="faq-content">
+        <p>練習できる内容を少しずつ増やしていきます。「こんな練習がしたい」「こんな方法で復習したい」など、ご希望がありましたら講師までお気軽にお知らせください。</p>
+      </div>
+    </details>
   </main>
+  <script>
+    function openHelpTopic() {
+      const topic = document.getElementById(window.location.hash.slice(1));
+      if (topic instanceof HTMLDetailsElement) {
+        topic.open = true;
+        requestAnimationFrame(() => topic.scrollIntoView());
+      }
+    }
+
+    openHelpTopic();
+    window.addEventListener('hashchange', openHelpTopic);
+  </script>
 </body>
 </html>
