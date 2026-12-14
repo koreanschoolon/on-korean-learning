@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音をつなげて読む①（基本の連音化）｜ON 学習館</title>
+  <link rel="stylesheet" href="../hub.css">
+  <link rel="stylesheet" href="../practice.css">
+  <script src="../grammar-b.js" defer></script>
+  <script src="./speech.js" defer></script>
+  <style>
+    .sound-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+    .sound-pair > div, .model { border: 1px solid var(--line); border-radius: .75rem; padding: .8rem; }
+    .sound-pair dt { font-size: 1.25rem; }
+    .sound-pair dd { margin: .45rem 0 0; }
+    .sound-pair a { display: inline-block; margin-top: .4rem; }
+    .practice-question > legend { float: none; width: auto; padding-inline-end: .45rem; }
+    .practice-question > .choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; }
+    .practice-question > .choice-row > button { min-width: 0; min-height: 44px; white-space: nowrap; }
+    .model + .model { margin-top: .65rem; }
+    .model h3 { margin-top: 0; }
+    button[data-say] { min-height: 44px; margin-top: .4rem; font: inherit; font-weight: 700; color: var(--deep); background: #fff; border: 1px solid var(--deep); border-radius: .6rem; padding: .4rem .8rem; cursor: pointer; }
+    button[data-say]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .speech-status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="monogram" aria-hidden="true">ON</span>韓国語教室 ON</div>
+    <a class="back" href="./index.html">発音れんしゅうの一覧へ</a>
+  </div></header>
+  <main id="main" class="shell guide practice">
+    <h1>音をつなげて読む①</h1>
+    <p class="intro">基本の連音化（1A・1B）。聞いて、選んで、声に出しましょう。</p>
+    <section>
+      <h2>聞いて比べる</h2>
+      <p>「옷＋을」のように、パッチムの後ろに母音で始まる助詞などが付くと、パッチムの音が次の音節の最初に移ります。このような音のつながりを「連音化」と呼びます。</p>
+      <dl class="sound-pair">
+        <div>
+          <dt><strong lang="ko">한국어 → [한구거]</strong></dt>
+          <dd>「국」の ㄱ が次の音節の最初に移ります。<div><button type="button" data-say="한국어" aria-label="한국어 の音声を聞く">音声を聞く</button></div><a href="https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=26910" target="_blank" rel="noopener noreferrer">韓日辞典で音声を聞く（別タブ）</a></dd>
+        </div>
+        <div>
+          <dt><strong lang="ko">영어 → [영어]</strong></dt>
+          <dd>パッチムの ㅇ は「영」の最後に残ります。<div><button type="button" data-say="영어" aria-label="영어 の音声を聞く">音声を聞く</button></div><a href="https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=28241" target="_blank" rel="noopener noreferrer">韓日辞典で音声を聞く（別タブ）</a></dd>
+        </div>
+      </dl>
+      <p>「音声を聞く」は端末の韓国語読み上げを使います。音が出ない場合は、辞書の音声や角かっこの発音表示で確認できます。</p>
+      <p data-speech-status class="speech-status" role="status"></p>
+    </section>
+    <section>
+      <h2>発音を選ぶ</h2>
+      <p>文字を見て、実際に聞こえる音を選びましょう。</p>
+      <fieldset class="practice-question">
+        <legend lang="ko">발음</legend>
+        <div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">[바름]</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">[발음]</button>
+        </div>
+        <p class="feedback" role="status"></p>
+        <div class="answer-key" hidden><p>「발」の ㄹ が次の音節の最初に移ります。</p><button type="button" data-say="발음" aria-label="발음 の音声を聞く">音声を聞く</button><p data-speech-status class="speech-status" role="status"></p></div>
+      </fieldset>
+      <fieldset class="practice-question">
+        <legend lang="ko">음악</legend>
+        <div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">[음악]</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">[으막]</button>
+        </div>
+        <p class="feedback" role="status"></p>
+        <div class="answer-key" hidden><p>「음」の ㅁ が次の音節の最初に移ります。</p><button type="button" data-say="음악" aria-label="음악 の音声を聞く">音声を聞く</button><p data-speech-status class="speech-status" role="status"></p></div>
+      </fieldset>
+      <fieldset class="practice-question">
+        <legend lang="ko">이름이</legend>
+        <div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">[이르미]</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">[이름이]</button>
+        </div>
+        <p class="feedback" role="status"></p>
+        <div class="answer-key" hidden><p>「름」の ㅁ が、助詞「이」の最初に移ります。</p><button type="button" data-say="이름이" aria-label="이름이 の音声を聞く">音声を聞く</button><p data-speech-status class="speech-status" role="status"></p></div>
+      </fieldset>
+      <fieldset class="practice-question">
+        <legend lang="ko">옷을</legend>
+        <div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">[옫을]</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">[오슬]</button>
+        </div>
+        <p class="feedback" role="status"></p>
+        <div class="answer-key" hidden><p>「옷」の ㅅ が、助詞「을」の最初に移ります。</p><button type="button" data-say="옷을" aria-label="옷을 の音声を聞く">音声を聞く</button><p data-speech-status class="speech-status" role="status"></p></div>
+      </fieldset>
+      <fieldset class="practice-question">
+        <legend lang="ko">강아지</legend>
+        <div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">[강아지]</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">[가아지]</button>
+        </div>
+        <p class="feedback" role="status"></p>
+        <div class="answer-key" hidden><p>「강」の ㅇ の音は前の音節の最後に残ります。</p><button type="button" data-say="강아지" aria-label="강아지 の音声を聞く">音声を聞く</button><p data-speech-status class="speech-status" role="status"></p></div>
+      </fieldset>
+    </section>
+    <section>
+      <h2>まねして言う</h2>
+      <p>音声を聞いてから、文を声に出す練習です。角かっこには練習する部分の発音を示しています。</p>
+      <div class="model">
+        <h3 lang="ko">한국어를 공부해요.</h3>
+        <p lang="ko">[한구거를]</p>
+        <button type="button" data-say="한국어를 공부해요." aria-label="한국어를 공부해요. の音声を聞く">音声を聞く</button>
+        <p data-speech-status class="speech-status" role="status"></p>
+      </div>
+      <div class="model">
+        <h3 lang="ko">이 옷을 입어요.</h3>
+        <p lang="ko">[오슬／이버요]</p>
+        <button type="button" data-say="이 옷을 입어요." aria-label="이 옷을 입어요. の音声を聞く">音声を聞く</button>
+        <p data-speech-status class="speech-status" role="status"></p>
+      </div>
+      <div class="model">
+        <h3 lang="ko">제 이름은 유나예요.</h3>
+        <p lang="ko">[이르믄]</p>
+        <button type="button" data-say="제 이름은 유나예요." aria-label="제 이름은 유나예요. の音声を聞く">音声を聞く</button>
+        <p data-speech-status class="speech-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
