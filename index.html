@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#28654c">
   <title>ON 学習館｜韓国語教室 ON</title>
   <link rel="stylesheet" href="./hub.css">
+  <style>
+    .activity-actions { display: grid; grid-column: 1 / -1; gap: .75rem; margin-top: auto; }
+    .activity-actions .action { margin-top: 0; }
+    .activity-actions .action::after { content: none; }
+    .activity .activity-actions .action-secondary { background: white; color: var(--deep); border: 2px solid var(--green); }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">学習メニューへ</a>
@@ -31,8 +37,10 @@
         </div>
         <h2>音声・発音</h2>
         <p>1A〜3Bのテキスト・ワークブック。</p>
-        <a class="action" href="./audio.html">教科書の音声を聞く</a>
-        <a class="action" href="./pronunciation/index.html">発音を練習する</a>
+        <div class="activity-actions">
+          <a class="action" href="./audio.html">教科書の音声を聞く</a>
+          <a class="action action-secondary" href="./pronunciation/index.html">発音を練習する</a>
+        </div>
       </article>
       <article class="activity">
         <h2>文法れんしゅう</h2>
