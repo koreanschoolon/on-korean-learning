@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ㄷ変則活用｜ON 学習館</title>
+  <link rel="stylesheet" href="../../hub.css">
+  <link rel="stylesheet" href="../../practice.css">
+  <script src="../../grammar-b.js" defer></script>
+  <script src="./digeut-cards.js" defer></script>
+  <style>
+    #cards article + article { border-top:1px solid var(--line); margin-top:1.5rem; padding-top:.5rem }
+    #cards .tiles { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.55rem 0 }
+    #cards .sentence { min-height:3.6rem; border:2px dashed var(--line); padding:.4rem; border-radius:.6rem }
+    #cards button { min-height:46px; padding:.45rem .85rem; font:inherit; color:var(--deep); border:1px solid var(--green); border-radius:.6rem; background:white; cursor:pointer }
+    #cards .check { background:var(--green); color:white }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">練習へ</a>
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="monogram" aria-hidden="true">ON</span>韓国語教室 ON</div>
+    <a class="back" href="./index.html">変則活用・語幹の変化の一覧へ</a>
+  </div></header>
+  <main id="main" class="shell guide practice">
+    <h1>ㄷ変則活用</h1>
+    <p class="intro">「聞きます」は 들어요。「聞いて、歌います」は 듣고 노래해요。後ろに続く語尾に注目しましょう。</p>
+    <section>
+      <h2>例で確認する</h2>
+      <p>듣다（聞く）、걷다（歩く）、묻다（尋ねる）は、母音で始まる語尾の前で、語幹の最後の ㄷ が ㄹ に変わります。</p>
+      <ul class="examples"><li lang="ko">듣다 ＋ -어요 → 들어요</li><li lang="ko">걷다 ＋ -으면 → 걸으면</li><li lang="ko">묻다 ＋ -으세요 → 물으세요</li></ul>
+      <p>子音で始まる -고 や -는 の前では ㄷ のままです。<span lang="ko">듣고、걷는 사람</span></p>
+      <p>받다（受け取る）、닫다（閉める）、믿다（信じる）は母音の前でも ㄷ のままです。<span lang="ko">받아요、닫아요、믿어요</span></p>
+    </section>
+    <section><h2>文に合う形を選ぶ</h2>
+      <fieldset class="practice-question"><legend lang="ko">듣다 ＋ -어요</legend>
+        <p class="prompt" lang="ko">매일 한국 노래를 (　).</p><div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">듣어요</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">들어요</button>
+        </div><p class="feedback" role="status"></p><p class="answer-key" hidden>-어요 の前で 듣- が 들- に変わります。</p></fieldset>
+      <fieldset class="practice-question"><legend lang="ko">받다 ＋ -았어요</legend>
+        <p class="prompt" lang="ko">어제 친구한테 선물을 (　).</p><div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">받았어요</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">발았어요</button>
+        </div><p class="feedback" role="status"></p><p class="answer-key" hidden>받다 は規則活用です。</p></fieldset>
+      <fieldset class="practice-question"><legend lang="ko">걷다 ＋ -고</legend>
+        <p class="prompt" lang="ko">공원에서 좀 (　) 집에 왔어요.</p><div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">걷고</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">걸고</button>
+        </div><p class="feedback" role="status"></p><p class="answer-key" hidden>-고 は子音で始まるので 걷- のままです。</p></fieldset>
+      <fieldset class="practice-question"><legend lang="ko">묻다 ＋ -었어요</legend>
+        <p class="prompt" lang="ko">역에서 길을 (　).</p><div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">묻었어요</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">물었어요</button>
+        </div><p class="feedback" role="status"></p><p class="answer-key" hidden>「尋ねる」の 묻다 は母音の前で 물- になります。</p></fieldset>
+      <fieldset class="practice-question"><legend lang="ko">닫다 ＋ -(으)세요</legend>
+        <p class="prompt" lang="ko">추우니까 창문을 (　).</p><div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">달으세요</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">닫으세요</button>
+        </div><p class="feedback" role="status"></p><p class="answer-key" hidden>닫다 は規則活用です。닫- に -으세요 を付けます。</p></fieldset>
+      <fieldset class="practice-question"><legend lang="ko">걷다 ＋ -(으)ㄹ까요?</legend>
+        <p class="prompt" lang="ko">날씨가 좋은데 같이 (　)?</p><div class="choice-row">
+          <button type="button" lang="ko" aria-pressed="false" data-correct="true">걸을까요</button>
+          <button type="button" lang="ko" aria-pressed="false" data-correct="false">걸까요</button>
+        </div><p class="feedback" role="status"></p><p class="answer-key" hidden>걷- が 걸- に変わり、-을까요 が付きます。</p></fieldset>
+    </section>
+    <section id="cards">
+      <h2>カードを並べて言う</h2>
+      <p>日本語に合うカードを順番にタップしましょう。使わないカードもあります。選んだカードをもう一度タップすると戻せます。</p>
+    </section>
+  </main>
+</body>
+</html>
