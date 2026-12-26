@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>르変則活用｜ON 学習館</title>
+  <link rel="stylesheet" href="../../hub.css">
+  <link rel="stylesheet" href="../../practice.css">
+  <script src="../../grammar-b.js" defer></script>
+  <script src="./reu-cards.js" defer></script>
+  <style>
+    #cards article + article { border-top:1px solid var(--line); margin-top:1.5rem; padding-top:.5rem }
+    #cards .tiles { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.55rem 0 }
+    #cards .sentence { min-height:3.6rem; border:2px dashed var(--line); padding:.4rem; border-radius:.6rem }
+    #cards button { min-height:46px; padding:.45rem .85rem; font:inherit; color:var(--deep); border:1px solid var(--green); border-radius:.6rem; background:white; cursor:pointer }
+    #cards .check { background:var(--green); color:white }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">練習へ</a>
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="monogram" aria-hidden="true">ON</span>韓国語教室 ON</div>
+    <a class="back" href="./index.html">変則活用・語幹の変化の一覧へ</a>
+  </div></header>
+  <main id="main" class="shell guide practice">
+<h1>르変則活用</h1><p class="intro">「よく分かりません」は 잘 몰라요。辞書では 모르다 を引きます。</p>
+<section><h2>例で確認する</h2><p>모르다・빠르다・부르다 に -아/어요 が付くと、르 の ㅡ が消え、前の音節に ㄹ パッチムが加わります。르 の前の母音が ㅏ・ㅗ なら -라요、それ以外なら -러요 になります。</p>
+<ul><li>모르다 → 몰라요（分かりません）</li><li>빠르다 → 빨라요（速いです）</li><li>부르다 → 불러요（歌います・呼びます）</li></ul>
+<p>모르고 갔어요（知らずに行きました）では -고 が続くので 모르- のままです。몰라서 물어봤어요（分からなくて尋ねました）では -아서 が続くので 몰라서 になります。</p>
+</section><section><h2>文に合う形を選ぶ</h2><fieldset class="practice-question">
+<legend>빠르다</legend><div class="prompt">기차가 버스보다 (　).</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">빠라요</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">빨라요</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>빠 に ㄹ が加わります。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>부르다</legend><div class="prompt">같이 노래를 (　).</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">불러요</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">불라요</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>부 の母音は ㅜ なので -러요 です。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>모르다 ＋ -고</legend><div class="prompt">주소를 (　) 왔어요.</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">몰라고</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">모르고</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>-고 の前では 모르- のままです。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>고르다</legend><div class="prompt">어제 선물을 (　).</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">골랐어요</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">고랐어요</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>고르다 の過去形は 골랐어요 です。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>다르다</legend><div class="prompt">두 사람의 의견이 (　).</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">달라요</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">다르어요</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>다 に ㄹ が加わり、달라요 になります。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>모르다 ＋ -아/어서</legend><div class="prompt">길을 (　) 물어봤어요.</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">모르서</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">몰라서</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>-아서 が続くと 몰라서 になります。</p>
+</fieldset>
+</section><section id="cards">
+      <h2>カードを並べて言う</h2>
+      <p>日本語に合うカードを順番にタップしましょう。使わないカードもあります。選んだカードをもう一度タップすると戻せます。</p>
+    </section>
+  </main>
+</body>
+</html>
