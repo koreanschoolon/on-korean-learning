@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>鼻音化①（ㄱ → ㅇ）｜ON 学習館</title>
+  <link rel="stylesheet" href="../hub.css">
+  <link rel="stylesheet" href="../practice.css">
+  <script src="../grammar-b.js" defer></script>
+  <script src="./speech.js" defer></script>
+  <style>
+    .sound-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; }
+    .sound-pair > div, .model { border: 1px solid var(--line); border-radius: .75rem; padding: .8rem; }
+    .sound-pair dt { font-size: 1.25rem; }
+    .sound-pair dd { margin: .45rem 0 0; }
+    .sound-pair a { display: inline-block; margin-top: .4rem; }
+    .practice-question > legend { float: none; width: auto; padding-inline-end: .45rem; }
+    .practice-question > .choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; }
+    .practice-question > .choice-row > button { min-width: 0; min-height: 44px; white-space: nowrap; }
+    .model + .model { margin-top: .65rem; }
+    .model h3 { margin-top: 0; }
+    button[data-say] { min-height: 44px; margin-top: .4rem; font: inherit; font-weight: 700; color: var(--deep); background: #fff; border: 1px solid var(--deep); border-radius: .6rem; padding: .4rem .8rem; cursor: pointer; }
+    button[data-say]:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .speech-status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="mast"><div class="shell">
+    <div class="identity"><span class="monogram" aria-hidden="true">ON</span>韓国語教室 ON</div>
+    <a class="back" href="./index.html">発音れんしゅうの一覧へ</a>
+  </div></header>
+  <main id="main" class="shell guide practice">
+<h1>鼻音化①（ㄱ → ㅇ）</h1>
+<p class="intro">パッチム ㄱ の次に ㄴ・ㅁ が来ると、ㄱ は鼻に響く [ㅇ] の音になります。文字と音を比べましょう。</p>
+<section><h2>同じ「국」を聞き比べる</h2><div class="model"><strong lang="ko">국을 ［구글］</strong><p>スープを。母音の前では ㄱ が次の音節に移ります。</p><button type="button" data-say="국을">音声を聞く</button><span role="status" data-speech-status></span></div>
+<div class="model"><strong lang="ko">국물 ［궁물］</strong><p>スープの汁。ㅁ の前では ㄱ が [ㅇ] に変わります。</p><button type="button" data-say="국물">音声を聞く</button><span role="status" data-speech-status></span></div>
+<div class="model"><strong lang="ko">작년 ［장년］</strong><p>去年。ㄴ の前でも同じ変化が起きます。</p><button type="button" data-say="작년">音声を聞く</button><span role="status" data-speech-status></span></div>
+</section><section><h2>発音を選ぶ</h2><fieldset class="practice-question">
+<legend>속마음</legend><div class="prompt">実際の音はどちらですか。</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">[송마음]</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">[속마음]</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>속마음 は [송마음] と読みます。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>식목일</legend><div class="prompt">実際の音はどちらですか。</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">[식목일]</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">[싱모길]</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>식목일 は [싱모길] と読みます。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>먹는</legend><div class="prompt">実際の音はどちらですか。</div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">[멍는]</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">[먹는]</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>먹는 は [멍는] と読みます。</p>
+</fieldset>
+</section><section><h2>聞こえたことばを正しいつづりで選ぶ</h2><p>音声を聞いて選びましょう。音声が使えないときは発音のヒントを開けます。</p><fieldset class="practice-question">
+<legend>第1問　国内</legend><div class="prompt"><div class="model"><button type="button" data-say="국내">音声を聞く</button><span role="status" data-speech-status></span><details><summary>発音のヒント</summary><span lang="ko">[궁내]</span></details></div></div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">궁내</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">국내</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>音は [궁내]、書くときは 국내 です。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>第2問　防ぐ・遮る（連体形）</legend><div class="prompt"><div class="model"><button type="button" data-say="막는">音声を聞く</button><span role="status" data-speech-status></span><details><summary>発音のヒント</summary><span lang="ko">[망는]</span></details></div></div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">막는</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">망는</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>音は [망는]、書くときは 막는 です。</p>
+</fieldset>
+<fieldset class="practice-question">
+<legend>第3問　末っ子</legend><div class="prompt"><div class="model"><button type="button" data-say="막내">音声を聞く</button><span role="status" data-speech-status></span><details><summary>発音のヒント</summary><span lang="ko">[망내]</span></details></div></div>
+<div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">망내</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">막내</button></div>
+<p class="feedback" role="status"></p><p class="answer-key" hidden>音は [망내]、書くときは 막내 です。</p>
+</fieldset>
+</section><section><h2>聞いて、声に出す</h2><div class="model"><strong lang="ko">국물이 맛있어요.</strong><p>スープがおいしいです。</p><button type="button" data-say="국물이 맛있어요.">音声を聞く</button><span role="status" data-speech-status></span><details><summary>発音を確認</summary>국물이 → [궁무리]</details></div><div class="model"><strong lang="ko">작년에 한국에 갔어요.</strong><p>去年、韓国に行きました。</p><button type="button" data-say="작년에 한국에 갔어요.">音声を聞く</button><span role="status" data-speech-status></span><details><summary>発音を確認</summary>작년에 → [장녀네]</details></div></section>
+<section id="advanced"><h2>発展：ㄺ・ㄲ の発音</h2><p>文の中の太字の部分は、どのように聞こえるでしょうか。</p>
+<fieldset class="practice-question"><legend lang="ko">요즘 <strong>읽는</strong> 책이에요.</legend><p>最近読んでいる本です。</p><div class="model"><button type="button" data-say="요즘 읽는 책이에요.">文を聞く</button><span role="status" data-speech-status></span></div><p lang="ko">읽는</p><div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="false">[일른]</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="true">[잉는]</button>
+</div><p class="feedback" role="status"></p><p class="answer-key" hidden>읽- の ㄺ は、-는 の前では ㄱ の音が残ります。その ㄱ が次の ㄴ の影響で [ㅇ] になります。</p></fieldset>
+<fieldset class="practice-question"><legend lang="ko">창<strong>밖만</strong> 봤어요.</legend><p>窓の外ばかり見ていました。</p><div class="model"><button type="button" data-say="창밖만 봤어요.">文を聞く</button><span role="status" data-speech-status></span></div><p lang="ko">밖만</p><div class="choice-row"><button type="button" lang="ko" aria-pressed="false" data-correct="true">[방만]</button>
+<button type="button" lang="ko" aria-pressed="false" data-correct="false">[박만]</button>
+</div><p class="feedback" role="status"></p><p class="answer-key" hidden>밖 の ㄲ は音節末では [ㄱ] に対応します。만 の ㅁ が続くと [ㅇ] になり、밖만 は [방만] と読みます。</p></fieldset>
+</section>
+</main>
+</body>
+</html>
